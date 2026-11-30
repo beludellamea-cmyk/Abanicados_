@@ -185,10 +185,10 @@
       splash.classList.add("intro-dismiss");
       logo.style.animation = "none";
       logo.style.opacity = "1";
-      window.setTimeout(() => splash.remove(), 400);
+      window.setTimeout(() => splash.remove(), 220);
     };
     // Ruta de seguridad aunque una animación no pueda iniciarse o completarse.
-    window.setTimeout(terminar, 4100);
+    window.setTimeout(terminar, 1700);
     const reducida = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducida || window.location.hash) { terminar(); return; }
     window.setTimeout(() => {
@@ -204,10 +204,10 @@
           {transform:"translate3d(0,0,0) scale(1)",opacity:1},
           {transform:"translate3d(0,-10px,0) scale(.98)",opacity:1,offset:.16},
           {transform:`translate3d(${dx}px,${dy}px,0) scale(${scale})`,opacity:1}
-        ],{duration:800,easing:"cubic-bezier(.2,.75,.23,1)",fill:"forwards"});
+        ],{duration:400,easing:"cubic-bezier(.2,.75,.23,1)",fill:"forwards"});
         viaje.finished.then(terminar).catch(terminar);
       } catch (_) { terminar(); }
-    }, 2500);
+    }, 900);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar, {once:true});
   else iniciar();
@@ -287,7 +287,7 @@
   if (abanico && !sinAnimar() && !window.location.hash) {
     let tandas = 0;
     const lluvia = window.setInterval(() => {
-      if (++tandas > 17 || !document.getElementById("intro")) { window.clearInterval(lluvia); return; }
+      if (++tandas > 7 || !document.getElementById("intro")) { window.clearInterval(lluvia); return; }
       const r = abanico.getBoundingClientRect();
       const escala = r.width / 600;
       for (let i = 0; i < 4; i++) {
@@ -295,7 +295,7 @@
         const x = r.left + (300 + Math.sin(a) * 258) * escala;
         const y = r.top + (363 - Math.cos(a) * 258) * escala;
         const largo = 20 + Math.random() * 45;
-        destello(x, y, Math.sin(a) * largo, -Math.cos(a) * largo, 10 + Math.random() * 16, 700);
+        destello(x, y, Math.sin(a) * largo, -Math.cos(a) * largo, 10 + Math.random() * 16, 350);
       }
     }, 130);
   }
