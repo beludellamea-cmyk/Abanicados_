@@ -188,7 +188,7 @@
       window.setTimeout(() => splash.remove(), 400);
     };
     // Ruta de seguridad aunque una animación no pueda iniciarse o completarse.
-    window.setTimeout(terminar, 3050);
+    window.setTimeout(terminar, 4100);
     const reducida = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducida || window.location.hash) { terminar(); return; }
     window.setTimeout(() => {
@@ -207,7 +207,7 @@
         ],{duration:800,easing:"cubic-bezier(.2,.75,.23,1)",fill:"forwards"});
         viaje.finished.then(terminar).catch(terminar);
       } catch (_) { terminar(); }
-    }, 1450);
+    }, 2500);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar, {once:true});
   else iniciar();
@@ -223,7 +223,7 @@
   let activos = 0;
 
   function destello(x, y, dx, dy, tam, duracion) {
-    if (activos >= 36) return;
+    if (activos >= 80) return;
     const s = document.createElement("span");
     s.className = "spark";
     s.setAttribute("aria-hidden", "true");
@@ -252,10 +252,10 @@
   }, { passive: true });
   document.addEventListener("pointerup", e => {
     if (!inicio || sinAnimar() || Math.hypot(e.clientX - inicio.x, e.clientY - inicio.y) > 12) return;
-    for (let i = 0; i < 9; i++) {
-      const a = (Math.PI * 2 * i) / 9 + Math.random() * .5;
-      const r = 24 + Math.random() * 34;
-      destello(e.clientX, e.clientY, Math.cos(a) * r, Math.sin(a) * r, 9 + Math.random() * 11, 600 + Math.random() * 250);
+    for (let i = 0; i < 16; i++) {
+      const a = (Math.PI * 2 * i) / 16 + Math.random() * .5;
+      const r = 26 + Math.random() * 52;
+      destello(e.clientX, e.clientY, Math.cos(a) * r, Math.sin(a) * r, 9 + Math.random() * 15, 600 + Math.random() * 250);
     }
   }, { passive: true });
 
@@ -267,10 +267,36 @@
       espera = window.setTimeout(() => redes.classList.remove("is-scrolling"), 500);
     }
     const ahora = Date.now();
-    if (sinAnimar() || ahora - ultimo < 180) return;
+    if (sinAnimar() || ahora - ultimo < 90) return;
     ultimo = ahora;
     // Partículas en los bordes, para no tapar los abanicos.
     const borde = Math.random() < .5 ? 4 + Math.random() * 14 : window.innerWidth - 18 - Math.random() * 14;
     destello(borde, Math.random() * window.innerHeight, 0, -35, 9 + Math.random() * 9, 900);
   }, { passive: true });
+
+  // Brillos suaves en los bordes de la pantalla, aunque no se toque nada.
+  window.setInterval(() => {
+    if (sinAnimar() || document.hidden || document.getElementById("intro")) return;
+    const ancho = window.innerWidth;
+    const x = Math.random() < .5 ? 5 + Math.random() * 18 : ancho - 5 - Math.random() * 18;
+    destello(x, Math.random() * window.innerHeight, 0, -18, 10 + Math.random() * 12, 1300);
+  }, 450);
+
+  // Chispas que salen del borde del abanico mientras se abre en la entrada.
+  const abanico = document.getElementById("intro-fan");
+  if (abanico && !sinAnimar() && !window.location.hash) {
+    let tandas = 0;
+    const lluvia = window.setInterval(() => {
+      if (++tandas > 17 || !document.getElementById("intro")) { window.clearInterval(lluvia); return; }
+      const r = abanico.getBoundingClientRect();
+      const escala = r.width / 600;
+      for (let i = 0; i < 4; i++) {
+        const a = (Math.random() * 146 - 73) * Math.PI / 180;
+        const x = r.left + (300 + Math.sin(a) * 258) * escala;
+        const y = r.top + (363 - Math.cos(a) * 258) * escala;
+        const largo = 20 + Math.random() * 45;
+        destello(x, y, Math.sin(a) * largo, -Math.cos(a) * largo, 10 + Math.random() * 16, 700);
+      }
+    }, 130);
+  }
 })();

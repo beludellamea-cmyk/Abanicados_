@@ -179,7 +179,7 @@ button{font:inherit}
   position:fixed;inset:0;z-index:1000;display:grid;place-items:center;
   pointer-events:none;overflow:hidden;color:#fff6ea;
   background:radial-gradient(circle at 50% 43%,#a8476d 0%,#782650 45%,#4c1838 100%);
-  animation:introSafety 0s linear 3.15s forwards;
+  animation:introSafety 0s linear 4.2s forwards;
 }
 .intro-splash.intro-dismiss{animation:none!important;opacity:0!important;visibility:hidden!important;transition:opacity .32s ease,visibility .32s ease}
 @keyframes introSafety{to{opacity:0;visibility:hidden}}
@@ -196,7 +196,7 @@ button{font:inherit}
 .intro-spark-two{right:13%;bottom:25%;font-size:1.5rem;animation-delay:.7s}
 .logo .logo-fan.mini-lux-fan{
   width:56px;height:51px;flex:0 0 56px;overflow:visible;opacity:0;
-  animation:logoSafety 0s linear 3.15s forwards;
+  animation:logoSafety 0s linear 4.2s forwards;
 }
 @keyframes logoSafety{to{opacity:1}}
 .logo .mini-lux-fan .fan-leaf{animation:none!important;transform:rotate(var(--fan-angle))!important;opacity:1!important}
@@ -218,3 +218,42 @@ button{font:inherit}
 .fan-leaf{transform-origin:300px 363px;transform-box:view-box}
 .logo .mini-lux-fan .fan-leaves{filter:none}
 @media(max-width:430px){.filters{gap:5px}.filters button{padding:9px 11px;font-size:.8rem}}
+
+.solo-lectores{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.catalog-section{padding-top:20px}
+
+/* Encabezado de gala: noche de fin de año */
+.site-header{background:
+  radial-gradient(circle at 9% 45%,rgba(255,214,120,.55),transparent 13%),
+  radial-gradient(circle at 91% 35%,rgba(255,190,150,.5),transparent 15%),
+  radial-gradient(circle at 74% 90%,rgba(255,226,150,.35),transparent 10%),
+  radial-gradient(ellipse at 50% 110%,rgba(255,205,110,.45),transparent 55%),
+  linear-gradient(115deg,#2d0b2b,#681642 36%,#94285a 50%,#601440 65%,#2d0b2b)}
+.site-header::before{content:"";position:absolute;inset:7px;border:1px solid rgba(255,222,140,.6);border-radius:14px;pointer-events:none}
+.nav-wrap{position:relative;min-height:118px}
+.logo{flex-direction:column;gap:2px}
+.logo .logo-fan.mini-lux-fan{width:64px;height:47px;flex-basis:47px;filter:drop-shadow(0 0 7px #ffd978)}
+.logo-word{align-items:center;font-size:clamp(2.1rem,10vw,3.2rem)}
+.logo-word small{margin-top:9px}
+.party-lights i{position:absolute;font-style:normal;font-size:var(--t);color:#ffe49a;text-shadow:0 0 8px #ffc74d,0 0 16px #ffb52e;pointer-events:none;animation:twinkle 2.2s ease-in-out var(--d) infinite}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(40deg)}}
+
+/* Entrada: abanico negro que tira brillos */
+.intro-splash{background:radial-gradient(circle at 50% 43%,#c0587c 0%,#7d2450 34%,#35102f 70%,#18081a 100%)}
+.intro-fan{filter:drop-shadow(0 0 14px rgba(255,208,100,.75)) drop-shadow(0 18px 26px rgba(10,2,10,.5))}
+.intro-brand{color:#ffe7ad;text-shadow:0 0 18px rgba(255,200,90,.7)}
+.glitter-edge{fill:none;stroke:#fff1b8;stroke-width:6;stroke-linecap:round;stroke-dasharray:1 9;animation:glitterRun .6s linear infinite}
+.glitter-star{fill:#fffbe6;transform-box:fill-box;transform-origin:center;animation:twinkle 1.1s ease-in-out infinite}
+.glitter-dot{fill:#ffd873;animation:dotBlink .9s ease-in-out infinite alternate}
+.fan-leaf:nth-child(even) .glitter-star{animation-delay:.55s}
+.fan-leaf:nth-child(3n) .glitter-dot{animation-delay:.4s}
+@keyframes glitterRun{to{stroke-dashoffset:-20}}
+@keyframes dotBlink{from{opacity:.15}to{opacity:1}}
+
+/* Más brillo */
+.spark{z-index:1001;filter:drop-shadow(0 0 4px #ffc94a)}
+.card{box-shadow:0 0 0 1px rgba(255,240,190,.9),0 0 16px rgba(222,166,52,.35),0 10px 24px rgba(92,30,62,.2)}
+.filters button[aria-pressed="true"]{box-shadow:0 0 16px rgba(231,174,60,.75)}
+@media(max-width:430px){.logo .logo-fan.mini-lux-fan{width:56px;height:41px;flex-basis:41px}}
+@media(prefers-reduced-motion:reduce){.party-lights i,.glitter-edge,.glitter-star,.glitter-dot{animation:none!important}}
+.nav-wrap{min-height:128px;padding-block:14px 18px}
