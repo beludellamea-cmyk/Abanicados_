@@ -212,3 +212,65 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar, {once:true});
   else iniciar();
 })();
+
+
+/* Glam Party: destellos dorados al tocar y al desplazar. Solo decorativo. */
+(() => {
+  "use strict";
+  const redes = document.querySelector(".floating-social");
+  const reducida = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  const sinAnimar = () => reducida.matches || !Element.prototype.animate;
+  let activos = 0;
+
+  function destello(x, y, dx, dy, tam, duracion) {
+    if (activos >= 36) return;
+    const s = document.createElement("span");
+    s.className = "spark";
+    s.setAttribute("aria-hidden", "true");
+    s.style.cssText = `left:${x}px;top:${y}px;--s:${tam}px`;
+    // La ficha abierta está en una capa superior: el destello se agrega dentro de ella.
+    (document.querySelector("dialog[open]") || document.body).appendChild(s);
+    activos++;
+    const fin = () => { s.remove(); activos--; };
+    s.animate([
+      { transform: "translate(0,0) scale(.2) rotate(0deg)", opacity: 1 },
+      { transform: `translate(${dx * .7}px,${dy * .7}px) scale(1) rotate(60deg)`, opacity: 1, offset: .45 },
+      { transform: `translate(${dx}px,${dy}px) scale(.3) rotate(110deg)`, opacity: 0 }
+    ], { duration: duracion, easing: "ease-out" }).finished.then(fin, fin);
+  }
+
+  // Solo toques o clics: si el dedo se mueve para desplazar, no hay estallido.
+  let inicio = null;
+  document.addEventListener("pointerdown", e => {
+    inicio = { x: e.clientX, y: e.clientY };
+    const el = e.target.closest && e.target.closest(".card, .btn, .filters button, .action-primary, .action-secondary");
+    if (!el) return;
+    el.classList.remove("shine");
+    void el.offsetWidth;
+    el.classList.add("shine");
+    window.setTimeout(() => el.classList.remove("shine"), 950);
+  }, { passive: true });
+  document.addEventListener("pointerup", e => {
+    if (!inicio || sinAnimar() || Math.hypot(e.clientX - inicio.x, e.clientY - inicio.y) > 12) return;
+    for (let i = 0; i < 9; i++) {
+      const a = (Math.PI * 2 * i) / 9 + Math.random() * .5;
+      const r = 24 + Math.random() * 34;
+      destello(e.clientX, e.clientY, Math.cos(a) * r, Math.sin(a) * r, 9 + Math.random() * 11, 600 + Math.random() * 250);
+    }
+  }, { passive: true });
+
+  let ultimo = 0, espera;
+  window.addEventListener("scroll", () => {
+    if (redes) {
+      redes.classList.add("is-scrolling");
+      window.clearTimeout(espera);
+      espera = window.setTimeout(() => redes.classList.remove("is-scrolling"), 500);
+    }
+    const ahora = Date.now();
+    if (sinAnimar() || ahora - ultimo < 180) return;
+    ultimo = ahora;
+    // Partículas en los bordes, para no tapar los abanicos.
+    const borde = Math.random() < .5 ? 4 + Math.random() * 14 : window.innerWidth - 18 - Math.random() * 14;
+    destello(borde, Math.random() * window.innerHeight, 0, -35, 9 + Math.random() * 9, 900);
+  }, { passive: true });
+})();
