@@ -29,6 +29,7 @@
 
   function disponibilidad(p) {
     if (p.proximo) return { texto: "Próximo ingreso", clase: "soon", agotado: false };
+    if (p.disponible && p.stock == null) return { texto: "Disponible", clase: "ok", agotado: false };
     const n = libres(p);
     if (n === 0) return { texto: "Agotado", clase: "out", agotado: true };
     if (n === 1) return { texto: "Última unidad", clase: "last", agotado: false };
@@ -80,8 +81,8 @@
       return;
     }
     const lista = catalogo.filter(p => filtro === "todos" || p.categoria === filtro).slice().sort((a,b) => {
-      const orden = p => p.proximo ? 1 : libres(p) > 0 ? 0 : 2;
-      return orden(a) - orden(b);
+      const orden = p => p.proximo ? 1 : disponibilidad(p).agotado ? 2 : 0;
+      return orden(a) - orden(b) || Number(b.tipo === "dual") - Number(a.tipo === "dual");
     });
     grid.innerHTML = lista.map(tarjeta).join("");
     if (filterPhrase) filterPhrase.textContent = frases[filtro] || frases.todos;
