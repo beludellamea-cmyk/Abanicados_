@@ -179,16 +179,16 @@ button{font:inherit}
   position:fixed;inset:0;z-index:1000;display:grid;place-items:center;
   pointer-events:none;overflow:hidden;color:#fff6ea;
   background:radial-gradient(circle at 50% 43%,#a8476d 0%,#782650 45%,#4c1838 100%);
-  animation:introSafety 0s linear 4.2s forwards;
+  animation:introSafety 0s linear 1.8s forwards;
 }
-.intro-splash.intro-dismiss{animation:none!important;opacity:0!important;visibility:hidden!important;transition:opacity .32s ease,visibility .32s ease}
+.intro-splash.intro-dismiss{animation:none!important;opacity:0!important;visibility:hidden!important;transition:opacity .18s ease,visibility .18s ease}
 @keyframes introSafety{to{opacity:0;visibility:hidden}}
 .intro-halo{position:absolute;width:min(82vw,600px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(245,220,177,.21);box-shadow:0 0 0 45px rgba(245,220,177,.035),inset 0 0 90px rgba(239,188,140,.09);pointer-events:none}
 .intro-center{position:relative;text-align:center;margin-top:10px}
 .intro-fan{width:min(76vw,385px);margin:0 auto;transform-origin:center center;will-change:transform;filter:drop-shadow(0 20px 30px rgba(20,7,16,.3))}
 .intro-lux-fan{display:block;width:100%;height:auto;overflow:visible}
-.intro-splash .fan-leaf{transform-origin:300px 363px;transform-box:view-box;animation:fanUnfold 1120ms cubic-bezier(.22,.88,.26,1.04) both;animation-delay:var(--leaf-delay,0ms)}
-.intro-splash .fan-base{opacity:0;animation:fadeIn .4s ease .8s forwards}
+.intro-splash .fan-leaf{transform-origin:300px 363px;transform-box:view-box;animation:fanUnfold 520ms cubic-bezier(.22,.88,.26,1.04) both;animation-delay:var(--leaf-delay,0ms)}
+.intro-splash .fan-base{opacity:0;animation:fadeIn .2s ease .35s forwards}
 .intro-brand{font:400 clamp(2.5rem,8vw,4.7rem)/1 'Italiana',Georgia,serif;letter-spacing:.13em;margin-top:-4px}
 .intro-tagline{margin:8px 0 0;font-size:.81rem;letter-spacing:.15em;color:#ebcda7}
 .intro-spark{position:absolute;color:#efd6ac;opacity:.7;animation:floatLight 3s ease-in-out infinite}
@@ -196,7 +196,7 @@ button{font:inherit}
 .intro-spark-two{right:13%;bottom:25%;font-size:1.5rem;animation-delay:.7s}
 .logo .logo-fan.mini-lux-fan{
   width:56px;height:51px;flex:0 0 56px;overflow:visible;opacity:0;
-  animation:logoSafety 0s linear 4.2s forwards;
+  animation:logoSafety 0s linear 1.8s forwards;
 }
 @keyframes logoSafety{to{opacity:1}}
 .logo .mini-lux-fan .fan-leaf{animation:none!important;transform:rotate(var(--fan-angle))!important;opacity:1!important}
