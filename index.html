@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Italiana&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=glam-20261130-1">
+  <link rel="stylesheet" href="vitrina.css?v=3">
 </head>
 <body>
   <!-- El abanico se abre en el centro y viaja hasta el logo. El catálogo funciona independientemente. -->
@@ -173,6 +174,24 @@
     </div>
   </header>
 
+  <!-- Vitrina cinematográfica: se anima al hacer scroll. Datos tomados de products.js -->
+  <section id="vitrina" class="vitrina" aria-label="Abanicos destacados">
+    <div class="vit-track">
+      <div class="vit-stage">
+        <div class="vit-progress" aria-hidden="true"></div>
+        <div class="vit-bg" aria-hidden="true"></div>
+        <div class="vit-spark" aria-hidden="true"></div>
+        <div class="vit-top"><span class="vit-kicker">✦ Colección destacada ✦</span><p class="vit-title">Un abanico para cada <em>mood</em></p></div>
+        <div class="vit-names"></div>
+        <div class="vit-cards"></div>
+        <div class="vit-dots" role="group" aria-label="Elegir abanico"></div>
+        <div class="vit-hint" aria-hidden="true"><span>Deslizá ↓</span></div>
+        <div class="vit-info" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="vit-end" aria-hidden="true"></div>
+  </section>
+
   <main>
     <section id="catalogo" class="catalog-section">
       <div class="container">
@@ -223,5 +242,6 @@
   </dialog>
   <script src="products.js?v=stock-20261218"></script>
   <script src="script.js?v=glam-20261130-2"></script>
+  <script src="vitrina.js?v=3"></script>
 </body>
 </html>
