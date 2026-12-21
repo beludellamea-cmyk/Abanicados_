@@ -1,4 +1,4 @@
-/* ABANICADOS · Vitrina deslizante + catálogo. Fuente única de datos: products.js (CONFIG y PRODUCTOS). */
+/* ABANICADOS · Portada de abanicos + vitrina deslizante + catálogo. Fuente única de datos: products.js (CONFIG y PRODUCTOS). */
 (() => {
   "use strict";
   const $ = (s, b = document) => b.querySelector(s);
@@ -60,7 +60,7 @@
   if (root && N > 1) {
     track.style.setProperty("--n", N);
     const namesBox = $(".v-names"), cardsBox = $(".v-cards"), info = $(".v-info"), chipsBox = $(".v-chips");
-    const intro = $(".v-intro"), count = $(".v-count"), now = $(".v-now"), bar = $(".v-progress span");
+    const count = $(".v-count"), now = $(".v-now"), bar = $(".v-progress span");
     $(".v-of").textContent = `/ ${String(N).padStart(2, "0")}`;
 
     namesBox.innerHTML = items.map(p => `<div class="v-name">${esc(p.nombre)}</div>`).join("");
@@ -90,43 +90,30 @@
       const r = track.getBoundingClientRect();
       const total = track.offsetHeight - stage.offsetHeight;
       const prog = clamp(-r.top / total, 0, 1);
-      const f = prog * N;                       // 0 = portada, i+1 = abanico i al centro
+      const f = prog * (N - 1);                 // i = abanico i al centro
       const w = stage.clientWidth;
       const ancho = w > 860 ? 0.5 : 0.8;
 
       cardEls.forEach((c, i) => {
-        const d = (i + 1) - f, ad = Math.abs(d);
+        const d = i - f, ad = Math.abs(d);
         const n = nameEls[i];
         if (ad > 1.8) { c.style.opacity = 0; c.style.visibility = "hidden"; n.style.opacity = 0; return; }
         c.style.visibility = "visible";
-        if (i === 0 && d > 0) {
-          // Portada: el primer abanico espera junto al titular y sube al centro al deslizar
-          const esc2 = w > 860;
-          c.style.transform = `translate(-50%,-50%) translateX(${(d * w * (esc2 ? 0.03 : 0.06)).toFixed(1)}px) translateY(${(d * stage.clientHeight * (esc2 ? 0.05 : 0.27)).toFixed(1)}px) rotate(${(d * -9).toFixed(2)}deg) scale(${(1 - d * (esc2 ? 0.06 : 0.14)).toFixed(3)})`;
-          c.style.opacity = 1;
-        } else {
-          c.style.transform = `translate(-50%,-50%) translateX(${(d * w * ancho).toFixed(1)}px) translateZ(${(-ad * 200).toFixed(1)}px) rotateY(${(d * -32).toFixed(2)}deg) rotate(${(d * 7).toFixed(2)}deg) scale(${(1 - Math.min(ad, 1) * 0.22).toFixed(3)})`;
-          c.style.opacity = clamp(1 - ad * 0.72, 0, 1);
-        }
+        c.style.transform = `translate(-50%,-50%) translateX(${(d * w * ancho).toFixed(1)}px) translateZ(${(-ad * 200).toFixed(1)}px) rotateY(${(d * -32).toFixed(2)}deg) rotate(${(d * 7).toFixed(2)}deg) scale(${(1 - Math.min(ad, 1) * 0.22).toFixed(3)})`;
+        c.style.opacity = clamp(1 - ad * 0.72, 0, 1);
         c.style.zIndex = String(20 - Math.round(ad * 4));
         n.style.transform = `translate(calc(-50% + ${(d * -38).toFixed(2)}vw),-50%)`;
-        n.style.opacity = clamp(1 - ad * 1.5, 0, 1) * clamp(f * 2 - 0.4, 0, 1);
+        n.style.opacity = clamp(1 - ad * 1.5, 0, 1);
       });
 
-      intro.style.opacity = clamp(1 - f * 1.8, 0, 1);
-      intro.style.transform = `translateY(${(-f * 70).toFixed(1)}px)`;
-      intro.style.visibility = f > 0.6 ? "hidden" : "visible";
-      const enLista = f > 0.55;
-      info.classList.toggle("on", enLista);
-      count.classList.toggle("on", enLista);
-      chipsBox.classList.toggle("on", enLista && prog < 0.999);
+      info.classList.add("on");
+      count.classList.add("on");
+      chipsBox.classList.toggle("on", prog < 0.999);
 
-      const fi = clamp(f - 1, 0, N - 1), i0 = Math.floor(fi), i1 = Math.min(i0 + 1, N - 1);
-      let color = mezcla(tono(items[i0]), tono(items[i1]), fi - i0);
-      if (f < 1) color = mezcla("#6b5746", tono(items[0]), clamp(f, 0, 1));
-      root.style.setProperty("--accent", color);
+      const fi = clamp(f, 0, N - 1), i0 = Math.floor(fi), i1 = Math.min(i0 + 1, N - 1);
+      root.style.setProperty("--accent", mezcla(tono(items[i0]), tono(items[i1]), fi - i0));
 
-      const cerca = clamp(Math.round(f) - 1, 0, N - 1);
+      const cerca = clamp(Math.round(f), 0, N - 1);
       if (cerca !== actual) {
         actual = cerca;
         pintarInfo(cerca);
@@ -135,7 +122,6 @@
         chipEls.forEach(b => b.setAttribute("aria-current", String(b.dataset.col === col)));
       }
       bar.style.transform = `scaleX(${prog.toFixed(4)})`;
-      header.classList.toggle("solid", r.bottom < header.offsetHeight + 2);
     }
     const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(actualizar); } };
     addEventListener("scroll", pedir, { passive: true });
@@ -143,7 +129,7 @@
 
     irA = i => {
       const total = track.offsetHeight - stage.offsetHeight;
-      const top = track.getBoundingClientRect().top + scrollY + ((i + 1) / N) * total;
+      const top = track.getBoundingClientRect().top + scrollY + (i / (N - 1)) * total;
       scrollTo({ top, behavior: reducido ? "auto" : "smooth" });
     };
     cardsBox.addEventListener("click", e => {
@@ -154,8 +140,83 @@
     chipsBox.addEventListener("click", e => { const b = e.target.closest("[data-col]"); if (b) irA(primero(b.dataset.col)); });
     info.addEventListener("click", e => { const b = e.target.closest("[data-ficha]"); if (b) abrirFicha(Number(b.dataset.ficha)); });
     actualizar();
-  } else if (header) {
-    header.classList.add("solid");
+  }
+
+  /* ================= PORTADA ================= */
+  const hero = $("#portada");
+  let heroP = 1;
+  if (hero) {
+    const ht = $(".h-track", hero), hs = $(".h-stage", hero), fansBox = $(".h-fans", hero), palabras = $$(".h-word", hero);
+    const fans = $$(".hf", hero).map(el => ({ el, rot: Number(el.dataset.rot), front: el.dataset.ring === "f" }));
+    let mx = 0, my = 0, tx = 0, ty = 0, vis = true, pend = false;
+    const dibujar = () => {
+      pend = false;
+      const r = ht.getBoundingClientRect(), total = ht.offsetHeight - hs.offsetHeight;
+      const p = clamp(-r.top / total, 0, 1); heroP = p;
+      mx += (tx - mx) * 0.09; my += (ty - my) * 0.09;
+      const vh = innerHeight / 100;
+      fans.forEach(({ el, rot, front }) => {
+        const dep = front ? 16 : 7;
+        const abre = rot * (1 + 0.42 * p), sube = -p * (front ? 14 : 20) * vh, esc = 1 + p * (front ? 0.12 : 0.18);
+        el.style.transform = `translate3d(${(mx * dep).toFixed(1)}px,${(my * dep + sube).toFixed(1)}px,0) rotate(${abre.toFixed(2)}deg) scale(${esc.toFixed(3)})`;
+      });
+      const m = clamp((p - 0.3) / 0.4, 0, 1) * 100;
+      hs.style.setProperty("--m", m.toFixed(1));
+      fansBox.style.opacity = clamp(1 - (p - 0.7) * 4, 0, 1).toFixed(3);
+      palabras.forEach(w => { w.style.opacity = clamp(1 - (p - 0.5) * 3, 0, 1).toFixed(3); w.style.transform = `translate3d(${(mx * -5).toFixed(1)}px,${(-p * 22 * vh).toFixed(1)}px,0) scale(${(1 + p * 0.06).toFixed(3)})`; });
+            if (Math.abs(tx - mx) > 0.002 || Math.abs(ty - my) > 0.002) pedirHero();
+    };
+    function pedirHero() { if (!pend && vis) { pend = true; requestAnimationFrame(dibujar); } }
+    addEventListener("scroll", pedirHero, { passive: true });
+    addEventListener("resize", pedirHero);
+    if (!reducido) addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse" || !vis) return;
+      tx = (e.clientX / innerWidth - 0.5) * 2; ty = (e.clientY / innerHeight - 0.5) * 2; pedirHero();
+    }, { passive: true });
+    if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) pedirHero(); }, { rootMargin: "100px" }).observe(hero);
+    dibujar();
+  }
+
+  /* Encabezado: se adapta al fondo que tiene detrás */
+  const tonos = $$("[data-tone]");
+  function cabecera() {
+    if (!header) return;
+    const y = header.offsetHeight / 2;
+    let el = tonos.find(e => { const r = e.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+    let t = el ? el.dataset.tone : "dark";
+    if (el === hero && heroP > 0.4) t = "dark";
+    const sobreEscena = el === hero || (el && el.id === "vitrina");
+    header.classList.toggle("light", t === "light");
+    header.classList.toggle("wine", t === "wine");
+    header.classList.toggle("solid", !sobreEscena);
+    header.classList.toggle("hide-mark", Boolean(hero) && el === hero && heroP < 0.12);
+  }
+  addEventListener("scroll", cabecera, { passive: true });
+  addEventListener("resize", cabecera);
+  cabecera();
+
+  /* Paralaje suave de las fotos de detalle y del abanico de la sección de compra */
+  const paral = $$("[data-par]");
+  const buyFan = $(".buy-fan");
+  let paPend = false;
+  function paralaje() {
+    paPend = false;
+    const h = innerHeight;
+    paral.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > h + 200) return;
+      const c = (r.top + r.height / 2 - h / 2) / h;
+      el.style.transform = `translate3d(0,${(c * Number(el.dataset.par) * h).toFixed(1)}px,0)`;
+    });
+    if (buyFan) {
+      const r = buyFan.parentElement.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < h) buyFan.style.transform = `translate3d(0,${(((r.top + r.height / 2 - h / 2) / h) * -90).toFixed(1)}px,0) rotate(${(-14 + ((r.top + r.height / 2 - h / 2) / h) * 8).toFixed(2)}deg)`;
+    }
+  }
+  if (!reducido) {
+    addEventListener("scroll", () => { if (!paPend) { paPend = true; requestAnimationFrame(paralaje); } }, { passive: true });
+    addEventListener("resize", paralaje);
+    paralaje();
   }
 
   /* ================= CATÁLOGO ================= */
@@ -283,8 +344,13 @@
     ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" })
     : null;
   function observar(els) { els.forEach(el => io ? io.observe(el) : el.classList.add("in")); }
-  $$(".facts-list li, .catalog-head, .steps li, .howto-grid > div").forEach(el => el.classList.add("reveal"));
-  observar($$(".facts-list li, .catalog-head, .steps li, .howto-grid > div"));
+  const ioIn = ("IntersectionObserver" in window && !reducido)
+    ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); ioIn.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" })
+    : null;
+  $$(".d-varillas, .d-medida, .d-funda").forEach(el => ioIn ? ioIn.observe(el) : el.classList.add("in"));
+  const revelar = $$(".catalog-head, .d-telas li, .buy-steps li, .pay, .buy-cta");
+  revelar.forEach(el => el.classList.add("reveal"));
+  observar(revelar);
 
   render();
   flotante();
