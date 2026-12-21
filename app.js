@@ -258,7 +258,9 @@
     grid.innerHTML = lista.length ? lista.map(tarjeta).join("") : '<p class="grid-msg">No hay modelos con ese filtro.</p>';
     observar($$(".reveal", grid));
     const disp = lista.filter(p => !disponibilidad(p).agotado).length;
-    if (countEl) countEl.textContent = `${lista.length} ${lista.length === 1 ? "modelo" : "modelos"} · ${disp} ${disp === 1 ? "disponible" : "disponibles"}`;
+    if (countEl) countEl.textContent = estado.categoria === "todos" && !estado.coleccion
+      ? (disp > 20 ? "Más de 20 diseños disponibles" : "Explorá los diseños del catálogo")
+      : `${lista.length} ${lista.length === 1 ? "modelo" : "modelos"}`;
     $$("[data-filter]").forEach(b => b.setAttribute("aria-pressed", String(!estado.coleccion && b.dataset.filter === estado.categoria)));
     $$("[data-coleccion]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.coleccion === estado.coleccion)));
   }
