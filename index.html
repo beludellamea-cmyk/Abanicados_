@@ -12,7 +12,7 @@
   <link rel="preload" href="fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="styles.css?v=moda2">
+  <link rel="stylesheet" href="styles.css?v=carrito1">
 </head>
 <body>
   <a href="#catalogo" class="skip-link">Ir al catálogo</a>
@@ -26,6 +26,7 @@
         <a href="#como-comprar">Cómo comprar</a>
       </nav>
       <div class="header-actions">
+        <button type="button" class="cart-trigger" data-cart-open aria-label="Abrir carrito, 0 unidades" title="Abrir carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg><span class="cart-trigger-label">Carrito</span><span class="cart-count" aria-hidden="true">0</span></button>
         <a class="icon-link" href="https://www.instagram.com/abanicados_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Abanicados">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r=".9" class="fill"/></svg>
         </a>
@@ -141,9 +142,9 @@
       <div class="wrap buy-grid">
         <h2 id="buy-title" class="buy-title">Elegí.<br>Escribí.<br><em>Es tuyo.</em></h2>
         <ol class="buy-steps">
-          <li><b>01</b><span>Elegí tu modelo</span></li>
-          <li><b>02</b><span>Tocá «Lo quiero»</span></li>
-          <li><b>03</b><span>Coordinamos la entrega</span></li>
+          <li><b>01</b><span>Elegí tus modelos</span></li>
+          <li><b>02</b><span>Agregalos al carrito</span></li>
+          <li><b>03</b><span>Enviá tu pedido por WhatsApp</span></li>
         </ol>
         <div class="pay">
           <p class="pay-label">Medios de pago</p>
@@ -187,7 +188,18 @@
     </button>
   </dialog>
 
-  <script src="products.js?v=moda2"></script>
-  <script src="app.js?v=moda2"></script>
+  <dialog id="cart" class="cart-panel" aria-labelledby="cart-title">
+    <div class="cart-head"><div><p class="cart-kicker">Abanicados</p><h2 id="cart-title">Tu carrito</h2></div><button type="button" class="cart-close" data-cart-close aria-label="Cerrar carrito">×</button></div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer" id="cart-footer" hidden>
+      <div class="cart-total"><span>Subtotal</span><strong id="cart-total">$0</strong></div>
+      <p class="cart-note">Confirmamos stock, pago y entrega por WhatsApp.</p>
+      <a class="btn btn-wine cart-send" id="cart-send" target="_blank" rel="noopener noreferrer">Enviar pedido por WhatsApp ↗</a>
+      <button type="button" class="cart-continue" data-cart-close>Seguir eligiendo</button>
+    </div>
+  </dialog>
+  <div class="cart-toast" id="cart-toast" role="status" aria-live="polite"></div>
+  <script src="products.js?v=carrito1"></script>
+  <script src="app.js?v=carrito1"></script>
 </body>
 </html>

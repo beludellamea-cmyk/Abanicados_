@@ -80,7 +80,7 @@
         ${car ? `<p class="v-feature">${esc(car)}</p>` : ""}
         <div class="v-row"><span class="v-price">${enPesos(precio(p))}</span><span class="status ${d.clase}">${d.texto}</span></div>
         <div class="v-actions">
-          ${d.agotado ? `<a class="btn btn-ghost" href="${linkWA(p)}" target="_blank" rel="noopener noreferrer">Consultar ↗</a>` : `<a class="btn btn-wine" href="${linkWA(p)}" target="_blank" rel="noopener noreferrer">${etiquetaCompra(p)} ↗</a>`}
+          ${d.agotado || p.proximo ? `<a class="btn ${d.agotado ? "btn-ghost" : "btn-wine"}" href="${linkWA(p)}" target="_blank" rel="noopener noreferrer">${d.agotado ? "Consultar" : etiquetaCompra(p)} ↗</a>` : `<button type="button" class="btn btn-wine" data-cart-add="${p._id}">Agregar al carrito +</button>`}
           <button type="button" class="btn btn-ghost" data-ficha="${p._id}">Ver ficha</button>
         </div></div>`;
     }
@@ -242,7 +242,7 @@
           <div class="card-row"><span class="card-price">${enPesos(precio(p))}</span><span class="status ${d.clase}">${d.texto}</span></div>
         </div>
       </button>
-      ${d.agotado ? "" : `<a class="card-buy" href="${linkWA(p)}" target="_blank" rel="noopener noreferrer" aria-label="${etiquetaCompra(p)} ${esc(p.nombre)}: consultar por WhatsApp">${etiquetaCompra(p)} <span aria-hidden="true">↗</span></a>`}
+      ${d.agotado ? "" : p.proximo ? `<a class="card-buy" href="${linkWA(p)}" target="_blank" rel="noopener noreferrer">Reservar ↗</a>` : `<button type="button" class="card-buy cart-add" data-cart-add="${p._id}" aria-label="Agregar ${esc(p.nombre)} al carrito">Agregar al carrito <span aria-hidden="true">+</span></button>`}
     </article>`;
   }
 
@@ -298,7 +298,7 @@
         ${p.proximo ? '<p class="ficha-note">Este modelo está en camino. Consultá su llegada o si se puede reservar.</p>' : ""}
         ${p.reservado ? `<p class="ficha-note">Unidades reservadas: ${Number(p.reservado)}. Disponibles para comprar: ${libres(p)}.</p>` : ""}
         <div class="ficha-actions">
-          ${d.agotado ? '<span class="btn" aria-disabled="true">Agotado</span>' : `<a class="btn btn-wine" href="${linkWA(p)}" target="_blank" rel="noopener noreferrer">${etiquetaCompra(p)} por WhatsApp ↗</a>`}
+          ${d.agotado ? '<span class="btn" aria-disabled="true">Agotado</span>' : p.proximo ? `<a class="btn btn-wine" href="${linkWA(p)}" target="_blank" rel="noopener noreferrer">Reservar por WhatsApp ↗</a>` : `<button type="button" class="btn btn-wine" data-cart-add="${p._id}">Agregar al carrito +</button>`}
           <button type="button" class="btn btn-ghost" data-share>Compartir</button>
         </div>
       </div>`;
@@ -353,6 +353,116 @@
   const revelar = $$(".catalog-head, .d-telas li, .buy-steps li, .pay, .buy-cta");
   revelar.forEach(el => el.classList.add("reveal"));
   observar(revelar);
+
+
+  /* ================= CARRITO ================= */
+  const cartDialog = $("#cart"), cartItems = $("#cart-items"), cartFooter = $("#cart-footer");
+  const cartSend = $("#cart-send"), cartTotal = $("#cart-total"), cartToast = $("#cart-toast");
+  const cartKey = "abanicados-cart-v1";
+  const cart = new Map();
+  const maxCart = p => p && !p.proximo && !disponibilidad(p).agotado
+    ? (p.stock == null ? 99 : libres(p)) : 0;
+  try {
+    const saved = JSON.parse(localStorage.getItem(cartKey) || "[]");
+    if (Array.isArray(saved)) saved.forEach(item => {
+      if (!item || typeof item.nombre !== "string") return;
+      const p = catalogo.find(x => x.nombre === item.nombre);
+      if (!p) return;
+      const qty = Math.min(maxCart(p), Math.max(0, Math.floor(Number(item.qty) || 0)));
+      if (qty) cart.set(p.nombre, qty);
+    });
+  } catch (_) {}
+  const cartRows = () => catalogo.filter(p => cart.has(p.nombre)).map(p => ({ p, qty: cart.get(p.nombre) }));
+  let toastTimer;
+  function notifyCart(message) {
+    if (!cartToast) return;
+    cartToast.textContent = message;
+    cartToast.classList.add("visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => cartToast.classList.remove("visible"), 2600);
+  }
+  function updateCart(focusKey) {
+    const rows = cartRows();
+    const units = rows.reduce((sum, x) => sum + x.qty, 0);
+    const total = rows.reduce((sum, x) => sum + precio(x.p) * x.qty, 0);
+    try { localStorage.setItem(cartKey, JSON.stringify(rows.map(({p,qty}) => ({ nombre: p.nombre, qty })))); } catch (_) {}
+    $$("[data-cart-open]").forEach(b => {
+      const count = $(".cart-count", b);
+      if (count) count.textContent = String(units);
+      b.setAttribute("aria-label", "Abrir carrito, " + units + (units === 1 ? " unidad" : " unidades"));
+    });
+    if (!cartItems || !cartFooter || !cartSend || !cartTotal) return;
+    cartItems.innerHTML = rows.length ? rows.map(({p,qty}) => `
+      <article class="cart-line">
+        <img src="${esc(p.imagen)}" alt="" loading="lazy">
+        <div class="cart-line-body">
+          <h3>${esc(p.nombre)}</h3><p>${enPesos(precio(p))} c/u</p>
+          <div class="cart-line-controls"><div class="cart-quantity" role="group" aria-label="Cantidad de ${esc(p.nombre)}">
+            <button type="button" data-cart-change="${p._id}" data-delta="-1" aria-label="Restar una unidad de ${esc(p.nombre)}">−</button>
+            <span>${qty}</span>
+            <button type="button" data-cart-change="${p._id}" data-delta="1" aria-label="Sumar una unidad de ${esc(p.nombre)}" ${qty >= maxCart(p) ? "disabled" : ""}>+</button>
+          </div><button class="cart-remove" type="button" data-cart-remove="${p._id}">Quitar</button></div>
+        </div><strong class="cart-line-total">${enPesos(precio(p)*qty)}</strong>
+      </article>`).join("") : '<div class="cart-empty"><p>Tu carrito está vacío.</p><button type="button" class="btn btn-wine" data-cart-close>Seguir eligiendo</button></div>';
+    cartFooter.hidden = !rows.length;
+    cartTotal.textContent = enPesos(total);
+    if (rows.length) {
+      const lines = rows.map(({p,qty}) => "• " + qty + " × " + p.nombre + " — " + enPesos(precio(p)*qty));
+      const message = ["¡Hola, Abanicados! Quiero consultar por este pedido:", "", ...lines, "", "Subtotal: " + enPesos(total), "¿Me confirman disponibilidad y coordinamos el pago y la entrega?"].join("\n");
+      cartSend.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(message);
+    } else cartSend.removeAttribute("href");
+    if (focusKey && cartDialog?.open) {
+      const [id,delta] = focusKey;
+      const next = $(`[data-cart-change="${id}"][data-delta="${delta}"]:not(:disabled)`, cartItems)
+        || $("[data-cart-change]",cartItems) || $("[data-cart-close]",cartItems) || $(".cart-close",cartDialog);
+      if (next) next.focus({preventScroll:true});
+    }
+  }
+  function changeCart(p, delta, fromCart = false) {
+    if (!p || !maxCart(p)) return;
+    const old = cart.get(p.nombre) || 0;
+    const n = Math.min(maxCart(p), Math.max(0,old + delta));
+    if (n === old) { if (!fromCart) notifyCart("No hay más unidades confirmadas de " + p.nombre); return; }
+    if (n) cart.set(p.nombre,n); else cart.delete(p.nombre);
+    updateCart(fromCart ? [p._id,delta] : undefined);
+    if (!fromCart) notifyCart(p.nombre + " agregado al carrito");
+  }
+  function openCart() {
+    if (!cartDialog || cartDialog.open) return;
+    updateCart();
+    cartDialog.showModal();
+    document.body.classList.add("cart-open");
+  }
+  function closeCart() {
+    if (cartDialog?.open) cartDialog.close();
+  }
+  if (cartDialog) {
+    cartDialog.addEventListener("click", e => {
+      if (e.target === cartDialog) closeCart();
+    });
+    cartDialog.addEventListener("close", () => document.body.classList.remove("cart-open"));
+  }
+  document.addEventListener("click", e => {
+    const add = e.target.closest("[data-cart-add]");
+    if (add) {
+      const p = catalogo[Number(add.dataset.cartAdd)];
+      if (p && maxCart(p)) {
+        if (ficha?.open) ficha.close();
+        changeCart(p,1);
+      }
+      return;
+    }
+    if (e.target.closest("[data-cart-open]")) { openCart(); return; }
+    if (e.target.closest("[data-cart-close]")) { closeCart(); return; }
+    const qty = e.target.closest("[data-cart-change]");
+    if (qty) { changeCart(catalogo[Number(qty.dataset.cartChange)], Number(qty.dataset.delta), true); return; }
+    const remove = e.target.closest("[data-cart-remove]");
+    if (remove) {
+      const p = catalogo[Number(remove.dataset.cartRemove)];
+      if (p) { cart.delete(p.nombre); updateCart([p._id,-1]); }
+    }
+  });
+  updateCart();
 
   render();
   flotante();
