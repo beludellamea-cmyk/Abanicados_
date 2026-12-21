@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ABANICADOS | Un abanico para cada mood</title>
   <meta name="description" content="ABANICADOS · Abanicos estampados, lisos, doble sublimado y terciopelo. Conocé los modelos, precios y disponibilidad, y reservá el tuyo por WhatsApp.">
-  <meta name="theme-color" content="#F7F3ED">
+  <meta name="theme-color" content="#1C1817">
   <meta property="og:title" content="ABANICADOS · Un abanico para cada mood">
   <meta property="og:description" content="Estampados, lisos, doble sublimado y terciopelo. Reservá el tuyo por WhatsApp.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🪭%3C/text%3E%3C/svg%3E">
-  <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="images/recortes/rubi-720.webp" as="image" type="image/webp">
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="styles.css?v=ed4">
+  <link rel="stylesheet" href="styles.css?v=noche3">
 </head>
 <body>
   <a href="#catalogo" class="skip-link">Ir al catálogo</a>
@@ -22,7 +21,7 @@
     <div class="wrap header-row">
       <a href="#top" class="wordmark" aria-label="Abanicados, inicio">Abanicados</a>
       <nav class="main-nav" aria-label="Principal">
-        <a href="#colecciones">Colecciones</a>
+        <a href="#vitrina">Colección</a>
         <a href="#catalogo">Catálogo</a>
         <a href="#como-comprar">Cómo comprar</a>
       </nav>
@@ -30,71 +29,59 @@
         <a class="icon-link" href="https://www.instagram.com/abanicados_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Abanicados">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r=".9" class="fill"/></svg>
         </a>
-        <a class="btn btn-sm btn-wine js-wa" href="https://wa.me/5493704548426?text=Hola%2C%20quiero%20consultar%20por%20un%20abanico%20de%20Abanicados." target="_blank" rel="noopener noreferrer">
-          <span class="hide-sm">Escribinos</span><span class="show-sm">WhatsApp</span>
-        </a>
+        <a class="btn btn-sm btn-wine js-wa" href="https://wa.me/5493704548426?text=Hola%2C%20quiero%20consultar%20por%20un%20abanico%20de%20Abanicados." target="_blank" rel="noopener noreferrer">WhatsApp</a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Portada -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Abanicos · El Colorado, Formosa</p>
-          <h1 id="hero-title" class="hero-title">Un abanico<br>para cada <em>mood.</em></h1>
-          <p class="hero-lead">Estampados, lisos, doble sublimado y terciopelo. Elegí el tuyo y reservalo por WhatsApp.</p>
-          <div class="hero-actions">
-            <a href="#catalogo" class="btn btn-ink">Ver catálogo</a>
-            <a href="#colecciones" class="link-arrow">Recorrer colecciones <span aria-hidden="true">→</span></a>
+    <!-- Vitrina: la portada es la colección deslizándose -->
+    <section id="vitrina" class="vitrina" aria-label="Colección de abanicos">
+      <div class="v-track">
+        <div class="v-stage">
+          <div class="v-bg" aria-hidden="true"></div>
+          <div class="v-names" aria-hidden="true"></div>
+
+          <div class="v-intro">
+            <p class="eyebrow">Abanicos · El Colorado, Formosa</p>
+            <h1 class="v-title">Un abanico<br>para cada <em>mood.</em></h1>
+            <p class="v-lead">Estampados, lisos, doble sublimado y terciopelo. Deslizá para recorrer la colección.</p>
+            <div class="v-intro-actions">
+              <a href="#catalogo" class="btn btn-light">Ver catálogo</a>
+              <span class="v-hint" aria-hidden="true">Deslizá <i>↓</i></span>
+            </div>
           </div>
-          <dl class="hero-facts">
-            <div><dt>Modelos</dt><dd data-stat="modelos">—</dd></div>
-            <div><dt>Desde</dt><dd data-stat="desde">—</dd></div>
-            <div><dt>Incluye</dt><dd>Funda</dd></div>
-          </dl>
+
+          <div class="v-cards"></div>
+
+          <nav class="v-chips" aria-label="Ir a una colección"></nav>
+
+          <div class="v-info" aria-live="polite"></div>
+          <p class="v-count" aria-hidden="true"><span class="v-now">01</span><span class="v-of"></span></p>
+          <a href="#catalogo" class="v-skip">Todo el catálogo <span aria-hidden="true">↓</span></a>
+          <div class="v-progress" aria-hidden="true"><span></span></div>
         </div>
-        <figure class="hero-stage" aria-label="Abanicos Champagne, Rubí y Magnolia">
-          <div class="hero-panel">
-            <img class="hero-fan f1" src="images/recortes/champagne-720.webp" srcset="images/recortes/champagne-720.webp 720w, images/recortes/champagne.webp 1400w" sizes="(min-width: 960px) 36vw, 80vw" alt="" width="720" height="390">
-            <img class="hero-fan f2" src="images/recortes/rubi-720.webp" srcset="images/recortes/rubi-720.webp 720w, images/recortes/rubi.webp 1400w" sizes="(min-width: 960px) 40vw, 88vw" alt="" width="720" height="350" fetchpriority="high">
-            <img class="hero-fan f3" src="images/recortes/magnolia-720.webp" srcset="images/recortes/magnolia-720.webp 720w, images/recortes/magnolia.webp 1400w" sizes="(min-width: 960px) 30vw, 66vw" alt="" width="720" height="366">
-          </div>
-          <figcaption class="hero-caption"><span>En la imagen</span> Champagne · Rubí · Magnolia</figcaption>
-        </figure>
       </div>
     </section>
 
-    <!-- Datos reales del producto -->
-    <section class="facts-band" aria-label="Características">
+    <!-- Datos reales -->
+    <section class="facts" aria-label="Características">
       <ul class="wrap facts-list">
-        <li>Abanico + funda</li>
-        <li>Varillas de MDF de 3 mm</li>
-        <li>Abierto: 45 × 24 cm</li>
-        <li>Transferencia o efectivo</li>
+        <li><strong>Funda</strong><span>incluida con cada abanico</span></li>
+        <li><strong>MDF 3 mm</strong><span>en las varillas</span></li>
+        <li><strong>45 × 24 cm</strong><span>medida abierto</span></li>
+        <li><strong>Transferencia</strong><span>o efectivo</span></li>
       </ul>
-    </section>
-
-    <!-- Colecciones -->
-    <section id="colecciones" class="collections" aria-labelledby="col-title">
-      <div class="wrap section-head">
-        <p class="eyebrow">Colecciones</p>
-        <h2 id="col-title" class="section-title">Cinco líneas, <em>una misma forma de abrirse.</em></h2>
-      </div>
-      <div id="chapters" class="chapters"></div>
     </section>
 
     <!-- Catálogo -->
     <section id="catalogo" class="catalog" aria-labelledby="cat-title">
-      <div class="wrap">
-        <div class="catalog-head">
-          <div>
-            <p class="eyebrow">Catálogo</p>
-            <h2 id="cat-title" class="section-title">Todos los modelos</h2>
-          </div>
-          <p class="catalog-count" id="catalog-count" aria-live="polite"></p>
+      <div class="wrap catalog-head">
+        <div>
+          <p class="eyebrow">Catálogo</p>
+          <h2 id="cat-title" class="section-title">Todos los <em>modelos</em></h2>
         </div>
+        <p class="catalog-count" id="catalog-count" aria-live="polite"></p>
       </div>
       <div class="filter-bar">
         <div class="wrap filter-row">
@@ -104,7 +91,8 @@
             <button type="button" data-filter="colores" aria-pressed="false">Colores</button>
             <button type="button" data-filter="premium" aria-pressed="false">Premium</button>
           </div>
-          <button type="button" class="chip-active" id="chip-coleccion" hidden></button>
+          <span class="filter-sep" aria-hidden="true"></span>
+          <div class="filters" role="group" aria-label="Filtrar por colección" id="filtros-coleccion"></div>
         </div>
       </div>
       <div class="wrap">
@@ -115,31 +103,31 @@
 
     <!-- Cómo comprar -->
     <section id="como-comprar" class="howto" aria-labelledby="how-title">
-      <div class="wrap">
-        <p class="eyebrow">Cómo comprar</p>
-        <h2 id="how-title" class="section-title">Tres pasos, <em>sin vueltas.</em></h2>
+      <div class="wrap howto-grid">
+        <div>
+          <p class="eyebrow">Cómo comprar</p>
+          <h2 id="how-title" class="section-title">Elegís, escribís <em>y es tuyo.</em></h2>
+          <a class="btn btn-wine js-wa howto-cta" href="https://wa.me/5493704548426?text=Hola%2C%20quiero%20consultar%20por%20un%20abanico%20de%20Abanicados." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+        </div>
         <ol class="steps">
-          <li><span class="step-n">01</span><h3>Elegí tu modelo</h3><p>Mirá el catálogo y abrí la ficha para ver medidas, material y disponibilidad.</p></li>
-          <li><span class="step-n">02</span><h3>Escribinos</h3><p>Tocá «Lo quiero» y se abre WhatsApp con el nombre del modelo ya escrito.</p></li>
-          <li><span class="step-n">03</span><h3>Coordinamos</h3><p>Pago por transferencia o efectivo. La entrega se coordina en El Colorado, Formosa.</p></li>
+          <li><h3>Elegí tu modelo</h3><p>Recorré la colección o el catálogo y abrí la ficha para ver medidas, material y disponibilidad.</p></li>
+          <li><h3>Escribinos</h3><p>Tocá «Lo quiero» y se abre WhatsApp con el nombre del modelo ya escrito.</p></li>
+          <li><h3>Coordinamos</h3><p>Pago por transferencia o efectivo. La entrega se coordina en El Colorado, Formosa.</p></li>
         </ol>
-        <a class="btn btn-wine js-wa" href="https://wa.me/5493704548426?text=Hola%2C%20quiero%20consultar%20por%20un%20abanico%20de%20Abanicados." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="wrap footer-grid">
-      <div>
-        <p class="footer-mark">Abanicados</p>
+    <div class="wrap">
+      <p class="footer-mark" aria-hidden="true">Abanicados</p>
+      <div class="footer-grid">
         <p class="footer-tag">Un abanico para cada <em>mood.</em></p>
-      </div>
-      <div class="footer-cols">
         <div><h3>Contacto</h3><p><a class="js-wa" href="https://wa.me/5493704548426" target="_blank" rel="noopener noreferrer">WhatsApp <span data-wa-visible>370 454-8426</span></a></p><p><a href="https://www.instagram.com/abanicados_/" target="_blank" rel="noopener noreferrer">Instagram @abanicados_</a></p></div>
         <div><h3>Compras</h3><p>Transferencia o efectivo</p><p>Entrega a coordinar</p><p>El Colorado, Formosa</p></div>
       </div>
+      <div class="footer-bottom"><span>© Abanicados</span><span>Creado por Belén Dellamea</span></div>
     </div>
-    <div class="wrap footer-bottom"><span>© Abanicados</span><span>Creado por Belén Dellamea</span></div>
   </footer>
 
   <a class="wa-float js-wa" href="https://wa.me/5493704548426?text=Hola%2C%20quiero%20consultar%20por%20un%20abanico%20de%20Abanicados." target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp">
@@ -153,7 +141,7 @@
     </button>
   </dialog>
 
-  <script src="products.js?v=ed4"></script>
-  <script src="app.js?v=ed4"></script>
+  <script src="products.js?v=noche3"></script>
+  <script src="app.js?v=noche3"></script>
 </body>
 </html>

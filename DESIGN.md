@@ -1,25 +1,11 @@
-# ABANICADOS · Editorial de moda
+# ABANICADOS · Boutique de noche
 
-**Concepto.** El abanico como accesorio de moda, presentado como en una boutique: aire, fotografía de producto limpia y tipografía editorial. El impacto lo da el producto, no los efectos.
+**Concepto.** Toda la página es una sola escena: una vitrina en penumbra donde los abanicos pasan uno por uno al deslizar. El catálogo, «Cómo comprar» y el pie siguen en el mismo ambiente (mismo fondo, textura, tipografía y luz), sin cortes entre secciones.
 
-**Paleta (roles)**
-- Marfil `#F7F3ED`: fondo general
-- Arena `#E3D8C9`: paneles de producto y separadores
-- Bordó `#681F35`: acción principal (WhatsApp), colección Velvet
-- Champagne `#B29A75`: detalles, líneas finas y texto secundario sobre oscuro
-- Negro `#242121`: texto, colección Rave y pie de página
+**Paleta.** Noche `#1C1817` (fondo), marfil `#F7F3ED` (texto), champagne `#C9AF86` (acentos), bordó `#7A2440` (WhatsApp), arena `#E3D8C9`. La luz de fondo toma el color del abanico que está en pantalla.
 
-**Tipografía.** Cormorant Garamond (titulares, itálica para el acento) y Manrope (texto e interfaz). Ambas están alojadas en `/fonts` (licencia OFL).
+**Tipografía.** Cormorant Garamond (itálica para los nombres de los modelos) y Manrope. Alojadas en `/fonts`.
 
-**Recorrido**
-1. Portada: titular de marca, acceso inmediato al catálogo y naturaleza muerta con tres abanicos reales.
-2. Franja de datos reales: funda, materiales, medidas y pago.
-3. Colecciones: cinco capítulos con personalidad propia. Los abanicos de cada colección se abren al entrar en pantalla.
-4. Catálogo: fichas uniformes sobre fondo neutro, filtros y foto original en mano como segunda imagen.
-5. Cómo comprar y pie de página.
+**Recorrido.** Portada (titular + primer abanico) → vitrina deslizante con los 21 modelos con recorte, agrupados por colección, con accesos rápidos a cada colección y al catálogo → datos del producto → catálogo con filtros → cómo comprar → pie.
 
-**Interacción principal.** Los abanicos de cada colección se despliegan como un abanico al hacer scroll. No bloquea nada: el catálogo está siempre a un toque.
-
-**Datos.** `products.js` es la única fuente. `recorte` es opcional: sin recorte se usa la foto original.
-
-**Sin** partículas, estrellas, neón, bordes dorados ni degradados decorativos.
+**Datos.** `products.js` es la única fuente. `recorte` es opcional; sin recorte, el modelo aparece solo en el catálogo con su foto original.
