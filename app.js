@@ -1,0 +1,300 @@
+/* ABANICADOS · Vitrina deslizante + catálogo. Fuente única de datos: products.js (CONFIG y PRODUCTOS). */
+(() => {
+  "use strict";
+  const $ = (s, b = document) => b.querySelector(s);
+  const $$ = (s, b = document) => Array.from(b.querySelectorAll(s));
+  const cfg = (typeof CONFIG !== "undefined") ? CONFIG : {};
+  const catalogo = (typeof PRODUCTOS !== "undefined" && Array.isArray(PRODUCTOS)) ? PRODUCTOS : [];
+  catalogo.forEach((p, i) => { p._id = i; });
+  const WA = cfg.whatsapp || "5493704548426";
+  const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Tono de luz de cada recorte (solo presentación: el fondo toma este color) */
+  const TONOS = { tinto: "#8f21bb", tokio: "#737e95", nero: "#8a6c4a", cobre: "#7a152b", brasa: "#ce3113", onda: "#8a6c4a",
+    azucena: "#a64921", indigo: "#1d2991", oreo: "#8a6c4a", marimonia: "#8a6c4a", onix: "#8a6c4a", magnolia: "#cc5f5c",
+    hibisco: "#7b6696", amsterdam: "#0053cf", rubi: "#b21620", esmeralda: "#007c9e", arena: "#d79a58", carmesi: "#88072a",
+    ebano: "#8a6c4a", perla: "#8a6c4a", champagne: "#6b5746" };
+  const NEUTRO = "#8a6c4a";
+  const tono = p => (p.recorte && TONOS[p.recorte.split("/").pop()]) || NEUTRO;
+  const ORDEN_COLECCIONES = ["Floré", "Rave", "Colores", "Dual", "Velvet", "Argentina"];
+
+  const esc = (v = "") => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const enPesos = n => new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(n);
+  const precio = p => (p.tipo === "velvet" || p.tipo === "dual") ? cfg.precioPremium : cfg.precioStandard;
+  const libres = p => Math.max(0, (Number(p.stock) || 0) - (Number(p.reservado) || 0));
+  function disponibilidad(p) {
+    if (p.proximo) return { texto: "Próximo ingreso", clase: "soon", agotado: false, orden: 1 };
+    if (p.disponible && p.stock == null) return { texto: "Disponible", clase: "ok", agotado: false, orden: 0 };
+    const n = libres(p);
+    if (n === 0) return { texto: "Agotado", clase: "out", agotado: true, orden: 2 };
+    if (n === 1) return { texto: "Última unidad", clase: "last", agotado: false, orden: 0 };
+    return { texto: p.reservado ? `${n} disponibles` : "Disponible", clase: "ok", agotado: false, orden: 0 };
+  }
+  const premium = p => p.tipo === "dual" || p.tipo === "velvet";
+  const caracteristica = p => p.tipo === "dual" ? "Doble sublimado" : p.tipo === "velvet" ? "Acabado de terciopelo" : "";
+  const material = p => p.tipo === "velvet" ? "Varillas de MDF de 3 mm y acabado de terciopelo" : "Varillas de MDF de 3 mm y tejido 100% poliéster";
+  const linkWA = p => `https://wa.me/${WA}?text=${encodeURIComponent(p.proximo
+    ? `Hola, vi el modelo ${p.nombre} de Abanicados como próximo ingreso. ¿Se puede reservar?`
+    : `Hola, quiero consultar por el abanico ${p.nombre} de Abanicados.`)}`;
+  const etiquetaCompra = p => p.proximo ? "Reservar" : "Lo quiero";
+  const imgRecorte = (p, cls, sizes, extra = "") => `<img class="${cls}" src="${esc(p.recorte)}-720.webp" srcset="${esc(p.recorte)}-720.webp 720w, ${esc(p.recorte)}.webp 1400w" sizes="${sizes}" alt="Abanico ${esc(p.nombre)}" width="720" height="380" decoding="async" ${extra}>`;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mezcla = (a, b, t) => { const A = hex(a), B = hex(b); return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, "0")).join(""); };
+
+  /* WhatsApp siempre desde CONFIG */
+  $$(".js-wa").forEach(a => { a.href = a.href.replace(/wa\.me\/\d+/, `wa.me/${WA}`); });
+  $$("[data-wa-visible]").forEach(el => { if (cfg.whatsappVisible) el.textContent = cfg.whatsappVisible; });
+
+  /* ================= VITRINA ================= */
+  const root = $("#vitrina");
+  const items = catalogo.filter(p => p.recorte)
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => ORDEN_COLECCIONES.indexOf(a.p.coleccion) - ORDEN_COLECCIONES.indexOf(b.p.coleccion) || a.i - b.i)
+    .map(x => x.p);
+  const N = items.length;
+  const track = $(".v-track"), stage = $(".v-stage");
+  const header = $(".site-header");
+  let irA = () => {};
+
+  if (root && N > 1) {
+    track.style.setProperty("--n", N);
+    const namesBox = $(".v-names"), cardsBox = $(".v-cards"), info = $(".v-info"), chipsBox = $(".v-chips");
+    const intro = $(".v-intro"), count = $(".v-count"), now = $(".v-now"), bar = $(".v-progress span");
+    $(".v-of").textContent = `/ ${String(N).padStart(2, "0")}`;
+
+    namesBox.innerHTML = items.map(p => `<div class="v-name">${esc(p.nombre)}</div>`).join("");
+    cardsBox.innerHTML = items.map((p, i) => `<button type="button" class="v-card" data-i="${i}" aria-label="Abanico ${esc(p.nombre)}"><span class="float">${imgRecorte(p, "", "(min-width: 860px) 50vw, 86vw", i < 2 ? 'fetchpriority="high"' : 'loading="lazy"')}</span></button>`).join("");
+    const cols = ORDEN_COLECCIONES.filter(c => items.some(p => p.coleccion === c));
+    const primero = c => items.findIndex(p => p.coleccion === c);
+    chipsBox.innerHTML = cols.map(c => `<button type="button" data-col="${esc(c)}">${esc(c)}</button>`).join("");
+
+    const nameEls = $$(".v-name", namesBox), cardEls = $$(".v-card", cardsBox), chipEls = $$("button", chipsBox);
+    let actual = -1, pendiente = false;
+
+    function pintarInfo(i) {
+      const p = items[i], d = disponibilidad(p), car = caracteristica(p);
+      info.innerHTML = `<div class="swap">
+        <p class="v-col">${esc(p.coleccion)}${premium(p) ? " · Premium" : ""}</p>
+        <h2 class="v-model">${esc(p.nombre)}</h2>
+        ${car ? `<p class="v-feature">${esc(car)}</p>` : ""}
+        <div class="v-row"><span class="v-price">${enPesos(precio(p))}</span><span class="status ${d.clase}">${d.texto}</span></div>
+        <div class="v-actions">
+          ${d.agotado ? `<a class="btn btn-ghost" href="${linkWA(p)}" target="_blank" rel="noopener noreferrer">Consultar ↗</a>` : `<a class="btn btn-wine" href="${linkWA(p)}" target="_blank" rel="noopener noreferrer">${etiquetaCompra(p)} ↗</a>`}
+          <button type="button" class="btn btn-ghost" data-ficha="${p._id}">Ver ficha</button>
+        </div></div>`;
+    }
+
+    function actualizar() {
+      pendiente = false;
+      const r = track.getBoundingClientRect();
+      const total = track.offsetHeight - stage.offsetHeight;
+      const prog = clamp(-r.top / total, 0, 1);
+      const f = prog * N;                       // 0 = portada, i+1 = abanico i al centro
+      const w = stage.clientWidth;
+      const ancho = w > 860 ? 0.5 : 0.8;
+
+      cardEls.forEach((c, i) => {
+        const d = (i + 1) - f, ad = Math.abs(d);
+        const n = nameEls[i];
+        if (ad > 1.8) { c.style.opacity = 0; c.style.visibility = "hidden"; n.style.opacity = 0; return; }
+        c.style.visibility = "visible";
+        if (i === 0 && d > 0) {
+          // Portada: el primer abanico espera junto al titular y sube al centro al deslizar
+          const esc2 = w > 860;
+          c.style.transform = `translate(-50%,-50%) translateX(${(d * w * (esc2 ? 0.03 : 0.06)).toFixed(1)}px) translateY(${(d * stage.clientHeight * (esc2 ? 0.05 : 0.27)).toFixed(1)}px) rotate(${(d * -9).toFixed(2)}deg) scale(${(1 - d * (esc2 ? 0.06 : 0.14)).toFixed(3)})`;
+          c.style.opacity = 1;
+        } else {
+          c.style.transform = `translate(-50%,-50%) translateX(${(d * w * ancho).toFixed(1)}px) translateZ(${(-ad * 200).toFixed(1)}px) rotateY(${(d * -32).toFixed(2)}deg) rotate(${(d * 7).toFixed(2)}deg) scale(${(1 - Math.min(ad, 1) * 0.22).toFixed(3)})`;
+          c.style.opacity = clamp(1 - ad * 0.72, 0, 1);
+        }
+        c.style.zIndex = String(20 - Math.round(ad * 4));
+        n.style.transform = `translate(calc(-50% + ${(d * -38).toFixed(2)}vw),-50%)`;
+        n.style.opacity = clamp(1 - ad * 1.5, 0, 1) * clamp(f * 2 - 0.4, 0, 1);
+      });
+
+      intro.style.opacity = clamp(1 - f * 1.8, 0, 1);
+      intro.style.transform = `translateY(${(-f * 70).toFixed(1)}px)`;
+      intro.style.visibility = f > 0.6 ? "hidden" : "visible";
+      const enLista = f > 0.55;
+      info.classList.toggle("on", enLista);
+      count.classList.toggle("on", enLista);
+      chipsBox.classList.toggle("on", enLista && prog < 0.999);
+
+      const fi = clamp(f - 1, 0, N - 1), i0 = Math.floor(fi), i1 = Math.min(i0 + 1, N - 1);
+      let color = mezcla(tono(items[i0]), tono(items[i1]), fi - i0);
+      if (f < 1) color = mezcla("#6b5746", tono(items[0]), clamp(f, 0, 1));
+      root.style.setProperty("--accent", color);
+
+      const cerca = clamp(Math.round(f) - 1, 0, N - 1);
+      if (cerca !== actual) {
+        actual = cerca;
+        pintarInfo(cerca);
+        now.textContent = String(cerca + 1).padStart(2, "0");
+        const col = items[cerca].coleccion;
+        chipEls.forEach(b => b.setAttribute("aria-current", String(b.dataset.col === col)));
+      }
+      bar.style.transform = `scaleX(${prog.toFixed(4)})`;
+      header.classList.toggle("solid", r.bottom < header.offsetHeight + 2);
+    }
+    const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(actualizar); } };
+    addEventListener("scroll", pedir, { passive: true });
+    addEventListener("resize", pedir);
+
+    irA = i => {
+      const total = track.offsetHeight - stage.offsetHeight;
+      const top = track.getBoundingClientRect().top + scrollY + ((i + 1) / N) * total;
+      scrollTo({ top, behavior: reducido ? "auto" : "smooth" });
+    };
+    cardsBox.addEventListener("click", e => {
+      const c = e.target.closest(".v-card"); if (!c) return;
+      const i = Number(c.dataset.i);
+      if (i === actual) abrirFicha(items[i]._id); else irA(i);
+    });
+    chipsBox.addEventListener("click", e => { const b = e.target.closest("[data-col]"); if (b) irA(primero(b.dataset.col)); });
+    info.addEventListener("click", e => { const b = e.target.closest("[data-ficha]"); if (b) abrirFicha(Number(b.dataset.ficha)); });
+    actualizar();
+  } else if (header) {
+    header.classList.add("solid");
+  }
+
+  /* ================= CATÁLOGO ================= */
+  const grid = $("#grid"), countEl = $("#catalog-count"), colBox = $("#filtros-coleccion");
+  const estado = { categoria: "todos", coleccion: null };
+  const colecciones = ORDEN_COLECCIONES.filter(c => catalogo.some(p => p.coleccion === c))
+    .concat([...new Set(catalogo.map(p => p.coleccion))].filter(c => c && !ORDEN_COLECCIONES.includes(c)));
+  if (colBox) colBox.innerHTML = colecciones.map(c => `<button type="button" data-coleccion="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join("");
+
+  function tarjeta(p) {
+    const d = disponibilidad(p);
+    const cut = Boolean(p.recorte);
+    const media = cut
+      ? `${imgRecorte(p, "cut", "(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 46vw", 'loading="lazy"')}<img class="photo" src="${esc(p.imagen)}" alt="" loading="lazy" decoding="async" aria-hidden="true">`
+      : `<img class="photo" src="${esc(p.imagen)}" alt="Abanico ${esc(p.nombre)}" loading="lazy" decoding="async">`;
+    const tag = p.proximo ? "Próximo ingreso" : premium(p) ? "Premium" : "";
+    return `<article class="card reveal${d.agotado ? " is-out" : ""}">
+      <button type="button" class="card-open" data-detalle="${p._id}" aria-label="Ver ficha del abanico ${esc(p.nombre)}">
+        <div class="card-media${cut ? " has-cut has-alt" : ""}" style="--t:${tono(p)}">${media}${tag ? `<span class="card-tag">${tag}</span>` : ""}</div>
+        <div class="card-body">
+          <p class="card-col">${esc(p.coleccion || "Abanicados")}</p>
+          <h3 class="card-name">${esc(p.nombre)}</h3>
+          <div class="card-row"><span class="card-price">${enPesos(precio(p))}</span><span class="status ${d.clase}">${d.texto}</span></div>
+        </div>
+      </button>
+      ${d.agotado ? "" : `<a class="card-buy" href="${linkWA(p)}" target="_blank" rel="noopener noreferrer" aria-label="${etiquetaCompra(p)} ${esc(p.nombre)}: consultar por WhatsApp">${etiquetaCompra(p)} <span aria-hidden="true">↗</span></a>`}
+    </article>`;
+  }
+
+  function render() {
+    if (!grid) return;
+    if (!catalogo.length) { grid.innerHTML = '<p class="grid-msg">No se pudo cargar el catálogo. Actualizá la página.</p>'; return; }
+    const lista = catalogo
+      .filter(p => estado.categoria === "todos" || p.categoria === estado.categoria)
+      .filter(p => !estado.coleccion || p.coleccion === estado.coleccion)
+      .map((p, i) => ({ p, i }))
+      .sort((a, b) => disponibilidad(a.p).orden - disponibilidad(b.p).orden || a.i - b.i)
+      .map(x => x.p);
+    grid.innerHTML = lista.length ? lista.map(tarjeta).join("") : '<p class="grid-msg">No hay modelos con ese filtro.</p>';
+    observar($$(".reveal", grid));
+    const disp = lista.filter(p => !disponibilidad(p).agotado).length;
+    if (countEl) countEl.textContent = `${lista.length} ${lista.length === 1 ? "modelo" : "modelos"} · ${disp} ${disp === 1 ? "disponible" : "disponibles"}`;
+    $$("[data-filter]").forEach(b => b.setAttribute("aria-pressed", String(!estado.coleccion && b.dataset.filter === estado.categoria)));
+    $$("[data-coleccion]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.coleccion === estado.coleccion)));
+  }
+  $$("[data-filter]").forEach(b => b.addEventListener("click", () => { estado.categoria = b.dataset.filter; estado.coleccion = null; render(); }));
+  if (colBox) colBox.addEventListener("click", e => {
+    const b = e.target.closest("[data-coleccion]"); if (!b) return;
+    estado.coleccion = estado.coleccion === b.dataset.coleccion ? null : b.dataset.coleccion; estado.categoria = "todos"; render();
+  });
+  if (grid) grid.addEventListener("click", e => { const t = e.target.closest("[data-detalle]"); if (t) abrirFicha(Number(t.dataset.detalle)); });
+
+  /* ================= FICHA ================= */
+  const ficha = $("#ficha"), fichaBox = $("#ficha-content"), waFloat = $(".wa-float");
+  function abrirFicha(id) {
+    const p = catalogo[id];
+    if (!p || !ficha || !fichaBox) return;
+    const d = disponibilidad(p), car = caracteristica(p);
+    fichaBox.innerHTML = `
+      <div class="ficha-gallery" style="--t:${tono(p)}">
+        <div class="ficha-view">
+          ${p.recorte ? imgRecorte(p, "v-cut", "(min-width: 860px) 50vw, 90vw") : ""}
+          <img class="v-photo" src="${esc(p.imagen)}" alt="Abanico ${esc(p.nombre)} en mano" ${p.recorte ? "hidden" : ""}>
+        </div>
+        ${p.recorte ? `<div class="ficha-thumbs" role="group" aria-label="Elegir foto"><button type="button" data-vista="cut" aria-pressed="true">Producto</button><button type="button" data-vista="photo" aria-pressed="false">En mano</button></div>` : ""}
+      </div>
+      <div class="ficha-info">
+        <p class="ficha-col">${esc(p.coleccion || "Abanicados")}${premium(p) ? " · Premium" : ""}</p>
+        <h2 class="ficha-name" id="ficha-title">${esc(p.nombre)}</h2>
+        ${car ? `<p class="ficha-feature">${esc(car)}</p>` : ""}
+        <div class="ficha-price"><strong>${enPesos(precio(p))}</strong><span class="status ${d.clase}">${d.texto}</span></div>
+        <dl class="ficha-list">
+          <div><dt>Incluye</dt><dd>Abanico + funda</dd></div>
+          <div><dt>Material</dt><dd>${esc(material(p))}</dd></div>
+          <div><dt>Tamaño</dt><dd>${esc(p.tamano || cfg.tamano || "Abierto: 45 cm × 24 cm")}</dd></div>
+          <div><dt>Pago</dt><dd>Transferencia o efectivo</dd></div>
+          <div><dt>Entrega</dt><dd>A coordinar por WhatsApp</dd></div>
+        </dl>
+        ${p.proximo ? '<p class="ficha-note">Este modelo está en camino. Consultá su llegada o si se puede reservar.</p>' : ""}
+        ${p.reservado ? `<p class="ficha-note">Unidades reservadas: ${Number(p.reservado)}. Disponibles para comprar: ${libres(p)}.</p>` : ""}
+        <div class="ficha-actions">
+          ${d.agotado ? '<span class="btn" aria-disabled="true">Agotado</span>' : `<a class="btn btn-wine" href="${linkWA(p)}" target="_blank" rel="noopener noreferrer">${etiquetaCompra(p)} por WhatsApp ↗</a>`}
+          <button type="button" class="btn btn-ghost" data-share>Compartir</button>
+        </div>
+      </div>`;
+    $$("[data-vista]", fichaBox).forEach(b => b.addEventListener("click", () => {
+      const foto = b.dataset.vista === "photo";
+      const cut = $(".v-cut", fichaBox), ph = $(".v-photo", fichaBox);
+      if (cut) cut.hidden = foto; if (ph) ph.hidden = !foto;
+      $$("[data-vista]", fichaBox).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    }));
+    const share = $("[data-share]", fichaBox);
+    if (share) share.addEventListener("click", () => compartir(p, share));
+    if (typeof ficha.showModal === "function") ficha.showModal(); else ficha.setAttribute("open", "");
+    document.body.classList.add("ficha-open");
+    flotante();
+  }
+  async function compartir(p, btn) {
+    const text = `Mirá el abanico ${p.nombre} de Abanicados: ${enPesos(precio(p))}`;
+    const url = location.href.split("#")[0] + `#modelo=${encodeURIComponent(p.nombre)}`;
+    if (navigator.share) { try { await navigator.share({ title: `Abanicados · ${p.nombre}`, text, url }); } catch (_) {} return; }
+    try { await navigator.clipboard.writeText(`${text} ${url}`); btn.textContent = "Enlace copiado"; }
+    catch (_) { window.prompt("Copiá este enlace:", url); }
+  }
+  if (ficha) {
+    ficha.addEventListener("click", e => {
+      if (e.target === ficha || e.target.closest("[data-close]")) { if (ficha.open && ficha.close) ficha.close(); else ficha.removeAttribute("open"); }
+    });
+    ficha.addEventListener("close", () => { document.body.classList.remove("ficha-open"); flotante(); });
+  }
+
+  /* WhatsApp flotante: oculto en la portada (ya hay botones), en la ficha y en el pie */
+  let pieVisible = false;
+  function flotante() {
+    if (!waFloat) return;
+    const enPortada = scrollY < innerHeight * 0.5;
+    waFloat.classList.toggle("hidden", pieVisible || enPortada || Boolean(ficha && ficha.open));
+  }
+  addEventListener("scroll", flotante, { passive: true });
+  const pie = $(".footer");
+  if (pie && "IntersectionObserver" in window) new IntersectionObserver(([e]) => { pieVisible = e.isIntersecting; flotante(); }).observe(pie);
+
+  /* Aparición suave */
+  const io = ("IntersectionObserver" in window && !reducido)
+    ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" })
+    : null;
+  function observar(els) { els.forEach(el => io ? io.observe(el) : el.classList.add("in")); }
+  $$(".facts-list li, .catalog-head, .steps li, .howto-grid > div").forEach(el => el.classList.add("reveal"));
+  observar($$(".facts-list li, .catalog-head, .steps li, .howto-grid > div"));
+
+  render();
+  flotante();
+
+  /* Enlace directo a un modelo: #modelo=Nombre */
+  try {
+    const h = decodeURIComponent(location.hash || "");
+    if (h.startsWith("#modelo=")) {
+      const p = catalogo.find(x => x.nombre.toLowerCase() === h.slice(8).toLowerCase());
+      if (p) abrirFicha(p._id);
+    }
+  } catch (_) {}
+})();
