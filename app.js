@@ -430,11 +430,14 @@
   function openCart() {
     if (!cartDialog || cartDialog.open) return;
     updateCart();
-    cartDialog.showModal();
+    if (typeof cartDialog.showModal === "function") cartDialog.showModal();
+    else cartDialog.setAttribute("open", "");
     document.body.classList.add("cart-open");
   }
   function closeCart() {
-    if (cartDialog?.open) cartDialog.close();
+    if (!cartDialog || !cartDialog.hasAttribute("open")) return;
+    if (typeof cartDialog.close === "function") cartDialog.close();
+    else { cartDialog.removeAttribute("open"); document.body.classList.remove("cart-open"); }
   }
   if (cartDialog) {
     cartDialog.addEventListener("click", e => {
@@ -449,6 +452,7 @@
       if (p && maxCart(p)) {
         if (ficha?.open) ficha.close();
         changeCart(p,1);
+        openCart();
       }
       return;
     }

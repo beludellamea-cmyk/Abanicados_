@@ -450,3 +450,8 @@ button.cart-add{background:transparent;border:0;border-bottom:1px solid rgba(201
 @media(prefers-reduced-motion:reduce){.cart-toast{transition:none}}
 
 @media(max-width:350px){.header-actions .js-wa{display:none}.header-actions .icon-link{display:grid;width:34px}}
+
+/* Acción de compra más visible y panel inmediato en móviles. */
+button.cart-add{align-self:stretch;justify-content:space-between;padding:10px 12px;border:1px solid rgba(201,175,134,.45);border-radius:7px;min-height:44px;background:rgba(201,175,134,.06);color:var(--champ)}
+button.cart-add:hover,button.cart-add:focus-visible{background:var(--wine);border-color:var(--wine);color:var(--ivory)}
+@media(max-width:640px){button.cart-add{font-size:.77rem;padding:9px 8px}.cart-panel{height:100vh;height:100dvh;max-height:100dvh}.cart-head{padding-top:max(24px,env(safe-area-inset-top))}.cart-footer{padding-bottom:max(16px,env(safe-area-inset-bottom))}}
