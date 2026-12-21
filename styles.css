@@ -118,8 +118,8 @@ h1,h2,h3{margin:0;font-weight:500}
 .v-count.on{opacity:1}
 .v-now{font-size:3.6rem;line-height:1;font-style:italic}
 .v-of{font-size:1.2rem;color:var(--muted)}
-.v-skip{position:absolute;right:max(20px,calc((100vw - 1240px)/2));bottom:calc(12vh - 34px);z-index:6;font-size:.8rem;font-weight:600;text-decoration:none;color:rgba(247,243,237,.75);border-bottom:1px solid rgba(247,243,237,.3);padding-bottom:2px}
-.v-skip:hover{color:var(--ivory)}
+.v-skip{position:absolute;right:max(20px,calc((100vw - 1240px)/2));bottom:calc(12vh - 40px);z-index:6;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;background:var(--ivory);color:var(--night);font-size:.9rem;font-weight:700;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.v-skip:hover{background:#fff}
 .v-progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(247,243,237,.08);z-index:6}
 .v-progress span{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:var(--champ)}
 
@@ -217,11 +217,11 @@ h1,h2,h3{margin:0;font-weight:500}
   .main-nav{display:none}
   .v-name{left:50%;top:40%}
   .v-card{left:50%;top:40%;width:min(90vw,560px)}
-  .v-info{left:20px;right:20px;width:auto;bottom:calc(46px + env(safe-area-inset-bottom));text-align:center}
+  .v-info{left:20px;right:20px;width:auto;bottom:calc(84px + env(safe-area-inset-bottom));text-align:center}
   .v-row,.v-actions{justify-content:center}
   .v-count{top:calc(var(--header) + 52px);bottom:auto;right:20px}
   .v-now{font-size:2rem}.v-of{font-size:.9rem}
-  .v-skip{right:auto;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom))}
+  .v-skip{right:auto;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));white-space:nowrap;padding:11px 22px}
   .v-bg{background:radial-gradient(ellipse 90% 45% at 50% 40%,color-mix(in srgb,var(--accent) 46%,var(--night)) 0%,color-mix(in srgb,var(--accent) 14%,var(--night)) 52%,var(--night) 86%)}
   .v-bg::before{top:57%;left:8%;right:8%}
   .v-chips{justify-content:flex-start}
@@ -233,7 +233,6 @@ h1,h2,h3{margin:0;font-weight:500}
   :root{--header:58px}
   .wrap{width:calc(100% - 32px)}
   .wordmark{font-size:1.18rem;letter-spacing:.18em}
-  .header-actions .icon-link{display:none}
   .v-model{font-size:2.9rem}
   .v-feature{display:none}
   .v-row{margin:10px 0 14px}
@@ -275,7 +274,7 @@ h1,h2,h3{margin:0;font-weight:500}
 /* ---------- Portada ---------- */
 .hero{position:relative;background:var(--arena)}
 .h-track{position:relative;height:230svh}
-.h-stage{--m:0;--W:min(74vw,1500px);--py:91%;--wfs:13.7vw;--wy:19svh;
+.h-stage{--m:0;--W:min(74vw,1500px);--py:calc(var(--wy) + 43vw);--wfs:13.7vw;--wy:19svh;
   position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;isolation:isolate;
   background:color-mix(in srgb,var(--night) calc(var(--m) * 1%),var(--arena))}
 .h-stage::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background-image:var(--linen);mix-blend-mode:multiply;opacity:calc(.32 - var(--m) * .0032)}
@@ -373,7 +372,7 @@ figcaption b{font:italic 500 clamp(1.9rem,3vw,2.8rem)/1 var(--serif);letter-spac
 
 /* ---------- Responsive de la campaña ---------- */
 @media (max-width:860px){
-  .h-stage{--W:205vw;--py:82%;--wfs:29vw;--wy:calc(var(--header) + 2.5svh)}
+  .h-stage{--W:205vw;--py:calc(var(--wy) + 160vw);--wfs:29vw;--wy:calc(var(--header) + 2.5svh)}
   .h-word{flex-direction:column;align-items:center;line-height:.8}
   .h-line{justify-content:center}
   .h-foot{bottom:calc(28px + env(safe-area-inset-bottom))}
@@ -403,3 +402,10 @@ figcaption b{font:italic 500 clamp(1.9rem,3vw,2.8rem)/1 var(--serif);letter-spac
   .dim-w{transform:scaleX(1)}.dim-h{transform:scaleY(1)}
   .d-arch img{transform:none;transition:none}
 }
+
+/* Instagram flotante (celular), encima del de WhatsApp */
+.ig-float{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 64px);z-index:40;width:54px;height:54px;border-radius:50%;display:none;place-items:center;background:var(--ivory);color:var(--wine);box-shadow:0 10px 24px rgba(0,0,0,.4);transition:transform .3s var(--ease),opacity .3s}
+.ig-float svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6}
+.ig-float .fill{fill:currentColor;stroke:none}
+.ig-float.hidden{transform:translateY(150px);opacity:0;pointer-events:none}
+@media (max-width:640px){.ig-float{display:grid}}

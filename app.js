@@ -270,7 +270,7 @@
   if (grid) grid.addEventListener("click", e => { const t = e.target.closest("[data-detalle]"); if (t) abrirFicha(Number(t.dataset.detalle)); });
 
   /* ================= FICHA ================= */
-  const ficha = $("#ficha"), fichaBox = $("#ficha-content"), waFloat = $(".wa-float");
+  const ficha = $("#ficha"), fichaBox = $("#ficha-content"), waFloat = $(".wa-float"), igFloat = $(".ig-float");
   function abrirFicha(id) {
     const p = catalogo[id];
     if (!p || !ficha || !fichaBox) return;
@@ -333,7 +333,9 @@
   function flotante() {
     if (!waFloat) return;
     const enPortada = scrollY < innerHeight * 0.5;
-    waFloat.classList.toggle("hidden", pieVisible || enPortada || Boolean(ficha && ficha.open));
+    const ocultar = pieVisible || enPortada || Boolean(ficha && ficha.open);
+    waFloat.classList.toggle("hidden", ocultar);
+    if (igFloat) igFloat.classList.toggle("hidden", ocultar);
   }
   addEventListener("scroll", flotante, { passive: true });
   const pie = $(".footer");
