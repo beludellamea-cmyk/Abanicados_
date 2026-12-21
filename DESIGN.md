@@ -1,4 +1,4 @@
-# ABANICADOS · Boutique de noche
+# ABANICADOS · Campaña editorial
 
 **Concepto.** Toda la página es una sola escena: una vitrina en penumbra donde los abanicos pasan uno por uno al deslizar. El catálogo, «Cómo comprar» y el pie siguen en el mismo ambiente (mismo fondo, textura, tipografía y luz), sin cortes entre secciones.
 
