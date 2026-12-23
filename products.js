@@ -65,7 +65,7 @@ const PRODUCTOS = [
   // ---------- COLORES (lisos) ----------
   { nombre: "Esmeralda", imagen: "images/esmeralda.jpg", recorte: "images/recortes/esmeralda", coleccion: "Colores",   categoria: "colores",    tipo: "standard", stock: null, disponible: true },
   { nombre: "Rubí",      imagen: "images/rubi.jpg", recorte: "images/recortes/rubi",      coleccion: "Colores",   categoria: "colores",    tipo: "standard", stock: null, disponible: true },
-  { nombre: "Arena",     imagen: "images/arena.jpg", recorte: "images/recortes/arena",     coleccion: "Colores",   categoria: "colores",    tipo: "standard", stock: null, disponible: true },
+  { nombre: "Arena",     imagen: "images/arena.jpg", recorte: "images/recortes/arena",     coleccion: "Colores",   categoria: "colores",    tipo: "standard", stock: 0 },
   { nombre: "Tinto",     imagen: "images/tinto.jpg", recorte: "images/recortes/tinto",     coleccion: "Colores",   categoria: "colores",    tipo: "standard", stock: null, disponible: true },
   { nombre: "Ónix",      imagen: "images/onix.jpg", recorte: "images/recortes/onix",      coleccion: "Colores",   categoria: "colores",    tipo: "standard", stock: null, disponible: true },
 
