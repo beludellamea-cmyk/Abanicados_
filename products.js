@@ -47,41 +47,41 @@ const PRODUCTOS = [
 
   { nombre: "Camelia",   imagen: "images/camelia.jpg",   coleccion: "Floré",     categoria: "estampados", tipo: "standard", stock: 0 },
   { nombre: "Orquídea",  imagen: "images/orquidea.jpg",  coleccion: "Floré",     categoria: "estampados", tipo: "standard", stock: 0 },
-  { nombre: "Magnolia",  imagen: "images/magnolia.jpg", recorte: "images/recortes/magnolia",  coleccion: "Floré",     categoria: "estampados", tipo: "standard", stock: null, disponible: true },
-  { nombre: "Marimonia", imagen: "images/marimonia.jpg", recorte: "images/recortes/marimonia", coleccion: "Floré",     categoria: "estampados", tipo: "standard", stock: null, disponible: true },
-  { nombre: "Hibisco",   imagen: "images/hibisco.jpg", recorte: "images/recortes/hibisco",   coleccion: "Floré",     categoria: "estampados", tipo: "standard", stock: null, disponible: true },
+  { nombre: "Magnolia",  imagen: "images/magnolia.jpg", recorte: "images/recortes/magnolia",  coleccion: "Floré",     categoria: "estampados", tipo: "standard", stock: 0 },
+  { nombre: "Marimonia", imagen: "images/marimonia.jpg", recorte: "images/recortes/marimonia", coleccion: "Floré",     categoria: "estampados", tipo: "standard", stock: 3 },
+  { nombre: "Hibisco",   imagen: "images/hibisco.jpg", recorte: "images/recortes/hibisco",   coleccion: "Floré",     categoria: "estampados", tipo: "standard", stock: 1 },
   { nombre: "Azalea",    imagen: "images/azalea.jpg",    coleccion: "Floré",     categoria: "estampados", tipo: "standard", stock: 0 },
-  { nombre: "Azucena",   imagen: "images/azucena.webp", recorte: "images/recortes/azucena",   coleccion: "Floré",     categoria: "estampados", tipo: "standard", stock: null, disponible: true },
+  { nombre: "Azucena",   imagen: "images/azucena.webp", recorte: "images/recortes/azucena",   coleccion: "Floré",     categoria: "estampados", tipo: "standard", stock: 3 },
 
   { nombre: "Nairobi",   imagen: "images/nairobi.jpg",   coleccion: "Rave",      categoria: "estampados", tipo: "standard", stock: 0 },
-  { nombre: "Tokio",     imagen: "images/tokio.jpg", recorte: "images/recortes/tokio",     coleccion: "Rave",      categoria: "estampados", tipo: "standard", stock: null, disponible: true },
+  { nombre: "Tokio",     imagen: "images/tokio.jpg", recorte: "images/recortes/tokio",     coleccion: "Rave",      categoria: "estampados", tipo: "standard", stock: 3 },
   { nombre: "Florencia", imagen: "images/florencia.jpg", coleccion: "Rave",      categoria: "estampados", tipo: "standard", stock: 0 },
   { nombre: "Moscú",     imagen: "images/moscu.jpg",     coleccion: "Rave",      categoria: "estampados", tipo: "standard", stock: 0 },
   { nombre: "Turquía",   imagen: "images/turquia.jpg",   coleccion: "Rave",      categoria: "estampados", tipo: "standard", stock: 0 },
-  { nombre: "Amsterdam", imagen: "images/amsterdam.webp", recorte: "images/recortes/amsterdam", coleccion: "Rave", categoria: "estampados", tipo: "standard", stock: null, disponible: true },
+  { nombre: "Amsterdam", imagen: "images/amsterdam.webp", recorte: "images/recortes/amsterdam", coleccion: "Rave", categoria: "estampados", tipo: "standard", stock: 2 },
   { nombre: "Kyoto",     imagen: "images/kyoto.webp",     coleccion: "Rave", categoria: "estampados", tipo: "standard", stock: null, disponible: true },
   { nombre: "Tromso",    imagen: "images/tromso.webp",    coleccion: "Rave", categoria: "estampados", tipo: "standard", stock: 0 },
 
   // ---------- COLORES (lisos) ----------
-  { nombre: "Esmeralda", imagen: "images/esmeralda.jpg", recorte: "images/recortes/esmeralda", coleccion: "Colores",   categoria: "colores",    tipo: "standard", stock: null, disponible: true },
-  { nombre: "Rubí",      imagen: "images/rubi.jpg", recorte: "images/recortes/rubi",      coleccion: "Colores",   categoria: "colores",    tipo: "standard", stock: null, disponible: true },
+  { nombre: "Esmeralda", imagen: "images/esmeralda.jpg", recorte: "images/recortes/esmeralda", coleccion: "Colores",   categoria: "colores",    tipo: "standard", stock: 1 },
+  { nombre: "Rubí",      imagen: "images/rubi.jpg", recorte: "images/recortes/rubi",      coleccion: "Colores",   categoria: "colores",    tipo: "standard", stock: 1 },
   { nombre: "Arena",     imagen: "images/arena.jpg", recorte: "images/recortes/arena",     coleccion: "Colores",   categoria: "colores",    tipo: "standard", stock: 0 },
-  { nombre: "Tinto",     imagen: "images/tinto.jpg", recorte: "images/recortes/tinto",     coleccion: "Colores",   categoria: "colores",    tipo: "standard", stock: null, disponible: true },
-  { nombre: "Ónix",      imagen: "images/onix.jpg", recorte: "images/recortes/onix",      coleccion: "Colores",   categoria: "colores",    tipo: "standard", stock: null, disponible: true },
+  { nombre: "Tinto",     imagen: "images/tinto.jpg", recorte: "images/recortes/tinto",     coleccion: "Colores",   categoria: "colores",    tipo: "standard", stock: 1 },
+  { nombre: "Ónix",      imagen: "images/onix.jpg", recorte: "images/recortes/onix",      coleccion: "Colores",   categoria: "colores",    tipo: "standard", stock: 11 },
 
   // ---------- PREMIUM ----------
   // Colección Dual.
   { nombre: "Nimbo",     imagen: "images/nimbo.jpg",     coleccion: "Dual",      categoria: "premium",    tipo: "dual",     stock: 1 },
-  { nombre: "Brasa",     imagen: "images/brasa.webp", recorte: "images/recortes/brasa",     coleccion: "Dual", categoria: "premium", tipo: "dual", stock: null, disponible: true },
-  { nombre: "Índigo",    imagen: "images/indigo.webp", recorte: "images/recortes/indigo",    coleccion: "Dual", categoria: "premium", tipo: "dual", stock: null, disponible: true },
-  { nombre: "Onda",      imagen: "images/onda.webp", recorte: "images/recortes/onda",      coleccion: "Dual", categoria: "premium", tipo: "dual", stock: null, disponible: true },
-  { nombre: "Cobre",     imagen: "images/cobre.webp", recorte: "images/recortes/cobre",     coleccion: "Dual", categoria: "premium", tipo: "dual", stock: null, disponible: true },
+  { nombre: "Brasa",     imagen: "images/brasa.webp", recorte: "images/recortes/brasa",     coleccion: "Dual", categoria: "premium", tipo: "dual", stock: 3 },
+  { nombre: "Índigo",    imagen: "images/indigo.webp", recorte: "images/recortes/indigo",    coleccion: "Dual", categoria: "premium", tipo: "dual", stock: 2 },
+  { nombre: "Onda",      imagen: "images/onda.webp", recorte: "images/recortes/onda",      coleccion: "Dual", categoria: "premium", tipo: "dual", stock: 4 },
+  { nombre: "Cobre",     imagen: "images/cobre.webp", recorte: "images/recortes/cobre",     coleccion: "Dual", categoria: "premium", tipo: "dual", stock: 3 },
   { nombre: "Oreo",      imagen: "images/oreo.webp", recorte: "images/recortes/oreo",      coleccion: "Dual", categoria: "premium", tipo: "dual", stock: null, disponible: true },
-  { nombre: "Nero",      imagen: "images/nero.webp", recorte: "images/recortes/nero",      coleccion: "Dual", categoria: "premium", tipo: "dual", stock: null, disponible: true },
+  { nombre: "Nero",      imagen: "images/nero.webp", recorte: "images/recortes/nero",      coleccion: "Dual", categoria: "premium", tipo: "dual", stock: 4 },
 
   // Velvet
   { nombre: "Ébano",     imagen: "images/ebano.jpg", recorte: "images/recortes/ebano",     coleccion: "Velvet",    categoria: "premium",    tipo: "velvet",   stock: 5, reservado: 1 },
-  { nombre: "Carmesí",   imagen: "images/carmesi.jpg", recorte: "images/recortes/carmesi",   coleccion: "Velvet",    categoria: "premium",    tipo: "velvet",   stock: null, disponible: true },
+  { nombre: "Carmesí",   imagen: "images/carmesi.jpg", recorte: "images/recortes/carmesi",   coleccion: "Velvet",    categoria: "premium",    tipo: "velvet",   stock: 2 },
   { nombre: "Champagne", imagen: "images/champagne.jpg", recorte: "images/recortes/champagne", coleccion: "Velvet",    categoria: "premium",    tipo: "velvet",   stock: 5 },
   { nombre: "Perla",     imagen: "images/perla.jpg", recorte: "images/recortes/perla",     coleccion: "Velvet",    categoria: "premium",    tipo: "velvet",   stock: 5 }
 ];
