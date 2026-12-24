@@ -59,7 +59,7 @@ const PRODUCTOS = [
   { nombre: "Moscú",     imagen: "images/moscu.jpg",     coleccion: "Rave",      categoria: "estampados", tipo: "standard", stock: 0 },
   { nombre: "Turquía",   imagen: "images/turquia.jpg",   coleccion: "Rave",      categoria: "estampados", tipo: "standard", stock: 0 },
   { nombre: "Amsterdam", imagen: "images/amsterdam.webp", recorte: "images/recortes/amsterdam", coleccion: "Rave", categoria: "estampados", tipo: "standard", stock: 2 },
-  { nombre: "Kyoto",     imagen: "images/kyoto.webp",     coleccion: "Rave", categoria: "estampados", tipo: "standard", stock: null, disponible: true },
+  { nombre: "Kyoto",     imagen: "images/kyoto.webp",     coleccion: "Rave", categoria: "estampados", tipo: "standard", stock: 0 },
   { nombre: "Tromso",    imagen: "images/tromso.webp",    coleccion: "Rave", categoria: "estampados", tipo: "standard", stock: 0 },
 
   // ---------- COLORES (lisos) ----------
@@ -80,7 +80,7 @@ const PRODUCTOS = [
   { nombre: "Nero",      imagen: "images/nero.webp", recorte: "images/recortes/nero",      coleccion: "Dual", categoria: "premium", tipo: "dual", stock: 4 },
 
   // Velvet
-  { nombre: "Ébano",     imagen: "images/ebano.jpg", recorte: "images/recortes/ebano",     coleccion: "Velvet",    categoria: "premium",    tipo: "velvet",   stock: 5, reservado: 1 },
+  { nombre: "Ébano",     imagen: "images/ebano.jpg", recorte: "images/recortes/ebano",     coleccion: "Velvet",    categoria: "premium",    tipo: "velvet",   stock: 4 },
   { nombre: "Carmesí",   imagen: "images/carmesi.jpg", recorte: "images/recortes/carmesi",   coleccion: "Velvet",    categoria: "premium",    tipo: "velvet",   stock: 2 },
   { nombre: "Champagne", imagen: "images/champagne.jpg", recorte: "images/recortes/champagne", coleccion: "Velvet",    categoria: "premium",    tipo: "velvet",   stock: 5 },
   { nombre: "Perla",     imagen: "images/perla.jpg", recorte: "images/recortes/perla",     coleccion: "Velvet",    categoria: "premium",    tipo: "velvet",   stock: 5 }
