@@ -76,7 +76,7 @@ const PRODUCTOS = [
   { nombre: "Índigo",    imagen: "images/indigo.webp", recorte: "images/recortes/indigo",    coleccion: "Dual", categoria: "premium", tipo: "dual", stock: 2 },
   { nombre: "Onda",      imagen: "images/onda.webp", recorte: "images/recortes/onda",      coleccion: "Dual", categoria: "premium", tipo: "dual", stock: 4 },
   { nombre: "Cobre",     imagen: "images/cobre.webp", recorte: "images/recortes/cobre",     coleccion: "Dual", categoria: "premium", tipo: "dual", stock: 3 },
-  { nombre: "Oreo",      imagen: "images/oreo.webp", recorte: "images/recortes/oreo",      coleccion: "Dual", categoria: "premium", tipo: "dual", stock: null, disponible: true },
+  { nombre: "Oreo",      imagen: "images/oreo.webp", recorte: "images/recortes/oreo",      coleccion: "Dual", categoria: "premium", tipo: "dual", stock: 3, reservado: 1 },
   { nombre: "Nero",      imagen: "images/nero.webp", recorte: "images/recortes/nero",      coleccion: "Dual", categoria: "premium", tipo: "dual", stock: 4 },
 
   // Velvet
