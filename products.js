@@ -51,10 +51,10 @@ const PRODUCTOS = [
   { nombre: "Marimonia", imagen: "images/marimonia.jpg", recorte: "images/recortes/marimonia", coleccion: "Floré",     categoria: "estampados", tipo: "standard", stock: 3 },
   { nombre: "Hibisco",   imagen: "images/hibisco.jpg", recorte: "images/recortes/hibisco",   coleccion: "Floré",     categoria: "estampados", tipo: "standard", stock: 1 },
   { nombre: "Azalea",    imagen: "images/azalea.jpg",    coleccion: "Floré",     categoria: "estampados", tipo: "standard", stock: 0 },
-  { nombre: "Azucena",   imagen: "images/azucena.webp", recorte: "images/recortes/azucena",   coleccion: "Floré",     categoria: "estampados", tipo: "standard", stock: 3 },
+  { nombre: "Azucena",   imagen: "images/azucena.webp", recorte: "images/recortes/azucena",   coleccion: "Floré",     categoria: "estampados", tipo: "standard", stock: 2 },
 
   { nombre: "Nairobi",   imagen: "images/nairobi.jpg",   coleccion: "Rave",      categoria: "estampados", tipo: "standard", stock: 0 },
-  { nombre: "Tokio",     imagen: "images/tokio.jpg", recorte: "images/recortes/tokio",     coleccion: "Rave",      categoria: "estampados", tipo: "standard", stock: 3 },
+  { nombre: "Tokio",     imagen: "images/tokio.jpg", recorte: "images/recortes/tokio",     coleccion: "Rave",      categoria: "estampados", tipo: "standard", stock: 2 },
   { nombre: "Florencia", imagen: "images/florencia.jpg", coleccion: "Rave",      categoria: "estampados", tipo: "standard", stock: 0 },
   { nombre: "Moscú",     imagen: "images/moscu.jpg",     coleccion: "Rave",      categoria: "estampados", tipo: "standard", stock: 0 },
   { nombre: "Turquía",   imagen: "images/turquia.jpg",   coleccion: "Rave",      categoria: "estampados", tipo: "standard", stock: 0 },
