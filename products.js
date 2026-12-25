@@ -80,7 +80,7 @@ const PRODUCTOS = [
   { nombre: "Nero",      imagen: "images/nero.webp", recorte: "images/recortes/nero",      coleccion: "Dual", categoria: "premium", tipo: "dual", stock: 4 },
 
   // Velvet
-  { nombre: "Ébano",     imagen: "images/ebano.jpg", recorte: "images/recortes/ebano",     coleccion: "Velvet",    categoria: "premium",    tipo: "velvet",   stock: 4 },
+  { nombre: "Ébano",     imagen: "images/ebano.jpg", recorte: "images/recortes/ebano",     coleccion: "Velvet",    categoria: "premium",    tipo: "velvet",   stock: 3 },
   { nombre: "Carmesí",   imagen: "images/carmesi.jpg", recorte: "images/recortes/carmesi",   coleccion: "Velvet",    categoria: "premium",    tipo: "velvet",   stock: 2 },
   { nombre: "Champagne", imagen: "images/champagne.jpg", recorte: "images/recortes/champagne", coleccion: "Velvet",    categoria: "premium",    tipo: "velvet",   stock: 5 },
   { nombre: "Perla",     imagen: "images/perla.jpg", recorte: "images/recortes/perla",     coleccion: "Velvet",    categoria: "premium",    tipo: "velvet",   stock: 5 }
